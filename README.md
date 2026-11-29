@@ -10,6 +10,7 @@ A personal collection of games I like to play, built with help from Claude agent
 | Spider Solitaire | Playable locally (browser) | [`games/spider`](games/spider) |
 | Yahtzee | Playable locally (browser) | [`games/yahtzee`](games/yahtzee) |
 | Boggle (solo) | Playable locally (browser) | [`games/boggle`](games/boggle) |
+| Battleship | Playable locally (browser) | [`games/battleship`](games/battleship) |
 
 ## Running Spider Solitaire locally
 
@@ -69,6 +70,24 @@ Press **Start round** to start the three-minute timer. Choose how to enter words
 When time runs out, the round shows every word you missed. **New board** rolls a fresh board at any time.
 
 The dictionary is `games/boggle/words.js`, built from the public-domain ENABLE word list. To rebuild it: `node games/boggle/build-words.js <wordlist.txt>`.
+
+## Running Battleship locally
+
+No build step or server is needed. Open the file in a browser:
+
+```
+games/battleship/index.html
+```
+
+Pick a difficulty and click **New game**. Place your fleet: select a ship, then click your board. **Rotate** (or R) turns the ship, **Randomize** places the fleet for you, and **Clear** empties the board. Start the battle when all five ships are placed.
+
+Difficulty changes only how the computer chooses its shots:
+
+- **Easy**: fires at random.
+- **Medium**: after a hit, fires at neighbouring cells until the ship sinks.
+- **Hard**: after a hit, works out where the remaining ships could be and fires at the most likely cell.
+
+The game ends when one side sinks all five of the other side's ships. The status line names each ship as it sinks. Your choice of difficulty is saved in the browser.
 
 ## Running tests
 

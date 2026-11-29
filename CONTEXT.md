@@ -38,6 +38,18 @@ A glossary of the terms used across the games in the collection. Implementation 
 - **Target score**: 10,000 points. The first player to reach it triggers a final round.
 - **Final round**: one last Farkle turn for each other player after someone reaches the target score.
 
+## Battleship
+
+- **Board**: the 10×10 grid of cells belonging to one side. Each side has one board.
+- **Ship**: a named piece placed in a straight line on a board. The five ships are Carrier (5), Battleship (4), Cruiser (3), Submarine (3) and Destroyer (2).
+- **Fleet**: the five ships one side owns.
+- **Shot**: one attack on a cell of the opponent's board.
+- **Hit**: a shot that lands on a ship cell.
+- **Miss**: a shot that lands on empty water.
+- **Sunk**: a ship whose every cell has been hit.
+- **Round**: one shot by the player followed by one shot by the computer. Not to be confused with the Yahtzee **Turn** or the Farkle **Farkle turn**.
+- **Difficulty**: the level of the computer opponent (Easy, Medium or Hard). It changes how the computer chooses its shots and nothing else; the rules are the same at every level.
+
 ## Cryptogram
 
 - **Cryptogram**: a puzzle in which a quote is written with each letter replaced by a different letter, using one fixed key for the whole puzzle.

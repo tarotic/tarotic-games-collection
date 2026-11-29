@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="sea">
+    <header class="top">
+      <a class="back" href="../../index.html">&larr; All games</a>
+      <h1>Battleship</h1>
+      <div class="top-buttons">
+        <button type="button" id="new-game" class="btn ghost" hidden>New game</button>
+      </div>
+    </header>
+
+    <section id="setup" class="panel setup" aria-label="Choose difficulty">
+      <p class="setup-text">Sink the computer's five ships before it sinks yours. Pick a difficulty, then start.</p>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" class="btn ghost diff" data-difficulty="easy" aria-pressed="false">Easy</button>
+        <button type="button" class="btn ghost diff" data-difficulty="medium" aria-pressed="false">Medium</button>
+        <button type="button" class="btn ghost diff" data-difficulty="hard" aria-pressed="false">Hard</button>
+      </div>
+      <button type="button" id="start-setup" class="btn primary">New game</button>
+    </section>
+
+    <section id="place" class="panel place" aria-label="Place your fleet" hidden>
+      <div class="place-layout">
+        <div class="board-wrap">
+          <h2>Your fleet</h2>
+          <div id="place-board" class="grid" aria-label="Your board"></div>
+        </div>
+        <aside class="fleet-panel">
+          <p class="hint">Select a ship, then click your board. Press <kbd>R</kbd> or Rotate to turn it. Click a placed ship to move it.</p>
+          <ul id="fleet-list" class="fleet-list"></ul>
+          <div class="controls">
+            <button type="button" id="rotate" class="btn ghost">Rotate</button>
+            <button type="button" id="randomize" class="btn ghost">Randomize</button>
+            <button type="button" id="clear" class="btn ghost">Clear</button>
+          </div>
+          <button type="button" id="start-battle" class="btn primary" disabled>Start battle</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="battle" class="panel battle" aria-label="Battle" hidden>
+      <p id="status" class="status" aria-live="polite"></p>
+      <p id="shot-count" class="shot-count"></p>
+      <div class="boards">
+        <div class="board-wrap">
+          <h2>Your fleet</h2>
+          <div id="own-board" class="grid" aria-label="Your fleet"></div>
+        </div>
+        <div class="board-wrap">
+          <h2>Enemy waters</h2>
+          <div id="enemy-board" class="grid" aria-label="Enemy waters"></div>
+        </div>
+      </div>
+      <section id="result" class="result" hidden aria-live="polite">
+        <h2 id="result-text"></h2>
+        <button type="button" id="play-again" class="btn primary">New game</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="battleship-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
