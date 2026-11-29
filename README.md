@@ -11,6 +11,11 @@ A personal collection of games I like to play, built with help from Claude agent
 | Yahtzee | Playable locally (browser) | [`games/yahtzee`](games/yahtzee) |
 | Boggle (solo) | Playable locally (browser) | [`games/boggle`](games/boggle) |
 | Battleship | Playable locally (browser) | [`games/battleship`](games/battleship) |
+| Klondike Solitaire | Playable locally (browser) | [`games/klondike`](games/klondike) |
+| Golf (solo) | Playable locally (browser) | [`games/golf`](games/golf) |
+| Farkle | Playable locally (browser) | [`games/farkle`](games/farkle) |
+| Cryptogram | Playable locally (browser) | [`games/cryptogram`](games/cryptogram) |
+| Minesweeper | Playable locally (browser) | [`games/minesweeper`](games/minesweeper) |
 
 ## Running Spider Solitaire locally
 
