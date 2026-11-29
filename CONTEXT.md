@@ -13,6 +13,18 @@ A glossary of the terms used across the games in the collection. Implementation 
 - **Yahtzee**: five matching dice, scored in the Yahtzee category.
 - **Joker**: the rule that lets a further Yahtzee score in another category once the Yahtzee category has been filled with 50.
 
+## Klondike
+
+- **Tableau**: the seven columns of cards in play. Each column is built down in alternating colours.
+- **Foundation**: one of four piles, one per suit, built up from Ace to King.
+- **Stock**: the face-down cards that have not yet been drawn.
+- **Waste**: the face-up cards drawn from the stock. Only its top card can be played.
+- **Draw count**: how many cards each stock click turns over to the waste, either 1 or 3.
+- **Redeal**: turning the waste back over into the stock once the stock is empty. Unlimited.
+- **Run**: a sequence of face-up tableau cards, each one rank lower and the opposite colour of the one above, that moves as one unit.
+- **Deal number**: the number that fixes which shuffle a game uses, so the same game can be replayed.
+- **Auto-complete**: moving every remaining card to the foundations, offered once the stock is empty and every tableau card is face up.
+
 ## Farkle
 
 - **Farkle turn**: one player's run of rolls, ending when they bank or roll a Farkle. Not to be confused with the Yahtzee **Turn**.
@@ -37,3 +49,47 @@ A glossary of the terms used across the games in the collection. Implementation 
 - **Sunk**: a ship whose every cell has been hit.
 - **Round**: one shot by the player followed by one shot by the computer. Not to be confused with the Yahtzee **Turn** or the Farkle **Farkle turn**.
 - **Difficulty**: the level of the computer opponent (Easy, Medium or Hard). It changes how the computer chooses its shots and nothing else; the rules are the same at every level.
+
+## Cryptogram
+
+- **Cryptogram**: a puzzle in which a quote is written with each letter replaced by a different letter, using one fixed key for the whole puzzle.
+- **Quote**: the plain text a cryptogram is built from, taken from the game's bundled list.
+- **Key**: the letter-for-letter mapping that encodes a quote. Chosen at random for each puzzle. Every letter is changed; no letter encodes to itself.
+- **Cipher letter**: a letter as it appears in the encoded text. Only letters are encoded; spaces and punctuation are shown unchanged.
+- **Guess**: the plain letter a player has entered against a cipher letter.
+- **Check**: the player's request to mark every guess as right or wrong. Wrong guesses are only flagged when Check is pressed. A Check that finds at least one wrong guess costs 25 points.
+- **Hint**: revealing the correct letter for one cipher letter. Costs 25 points. Reveals the selected cipher letter if one is selected, otherwise a random unrevealed one.
+- **Solve**: every cipher letter has a correct guess, confirmed by Check. Shows the quote's author.
+- **Score**: starts at 1,000 points and drops by one point per second from the first keystroke or click, floored at zero, less 25 points for each hint and each penalised Check.
+- **Best score**: the highest score a player has achieved for a quote, kept per browser.
+
+## Golf
+
+- **Grid**: the six cards in front of the player, laid out as two rows of three. Each **column** is a top and a bottom card.
+- **Column**: one vertical pair of grid cards.
+- **Pair**: the two cards in one column that share a rank. Suits do not matter. A pair scores 0.
+- **Stock**: the face-down cards not yet drawn. Empties into a new stock from the discard pile.
+- **Discard pile**: the face-up cards discarded so far. Only its top card can be drawn.
+- **Hand**: the one card drawn during a turn, before it is placed or discarded.
+- **Turn**: one draw, followed by either a swap into the grid or a discard and a flip.
+- **Swap**: placing the card in hand into a grid position. The card it replaces goes face up onto the discard pile.
+- **Round**: one deal of the grid, ending once all six grid cards are face up.
+- **Deal number**: the number that fixes a game's shuffles, so the same game can be replayed.
+
+## Minesweeper
+
+- **Board**: the grid of cells for one game. Its size and mine count are set by the **difficulty**.
+- **Difficulty**: one of three presets, Beginner (9×9, 10 mines), Intermediate (16×16, 40 mines) or Expert (30×16, 99 mines).
+- **Cell**: one square of the board. It holds either a mine or a safe cell, and is either hidden, revealed or flagged.
+- **Mine**: a cell that ends the game when revealed.
+- **Safe cell**: a cell without a mine.
+- **Flag**: a player's mark on a hidden cell showing it is thought to hold a mine. It does not change the cell's contents.
+- **Mine counter**: the number of mines on the board minus the number of flags placed. It can go negative.
+- **Number cell**: a revealed safe cell showing how many of its adjacent cells hold mines.
+- **Clear cell**: a revealed safe cell with no adjacent mines. Revealing one also reveals its neighbours, and so on across connected clear cells.
+- **Reveal**: opening a hidden cell. Revealing a mine loses the game.
+- **Chord**: clicking a revealed number cell whose adjacent flags match its number, which reveals its other hidden neighbours. If a flag is wrong, the chord can reveal a mine and lose the game.
+- **First click**: the player's first reveal. It is always a safe cell, and mines are placed only after it.
+- **Deal number**: the number that fixes a game's mine layout, so the same game can be replayed. Shown on the board and can be entered to start that deal.
+- **Win**: every safe cell is revealed. Flags do not need to match mines.
+- **Loss**: a mine is revealed. All mines are then shown.
