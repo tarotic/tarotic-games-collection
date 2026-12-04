@@ -2,6 +2,17 @@
 
 A glossary of the terms used across the games in the collection. Implementation details belong in the code, not here.
 
+## Home screen
+
+- **Home screen**: the page that lists every game in the collection and opens the one the player picks.
+- **Stack**: the pile of game boxes on the home screen, seen from the side.
+- **Game box**: one game's entry in the stack. Its look matches what the game really comes in: a board-game box, a deck of cards, or a puzzle book. A game with no physical form (Minesweeper) gets an invented board-game box. Game boxes are kept close to one size; the look matters more than real-world proportions.
+- **Deck**: the game box for games played with an ordinary deck of cards (Klondike, Spider and Golf). Its spine shows the card edges, and its lid is the top card's back.
+- **Puzzle book**: the game box for Sudoku and Cryptogram.
+- **Spine**: the side of a game box visible in the stack. Shows the game's name.
+- **Lid**: the face of a game box carrying its art. The art is an original design that suggests the game, never a copy of a commercial product's box.
+- **Lid panel**: the area beside the stack (above it on narrow screens) showing the lid and description of the game box most recently pointed at, tapped or reached by keyboard.
+
 ## Yahtzee
 
 - **Turn**: one player's sequence of up to three rolls, ending when they score a category.
