@@ -310,7 +310,7 @@
     const text = el('div', 'lid-text');
     text.appendChild(el('h2', 'lid-title', g.name));
     text.appendChild(el('p', 'lid-blurb', g.blurb));
-    text.appendChild(el('p', 'lid-hint', 'Click the box to play.'));
+    text.appendChild(el('p', 'lid-hint', 'Pick its box in the stack to play.'));
     panel.appendChild(lid);
     panel.appendChild(text);
   }
@@ -320,11 +320,12 @@
     const box = el('a', `box box--${g.shape}`);
     box.href = g.href;
     paint(box, g);
-    box.style.setProperty('--w', g.width + '%');
-    box.style.setProperty('--nudge', g.nudge + '%');
+    li.style.setProperty('--w', g.width + '%');
+    li.style.setProperty('--nudge', g.nudge + '%');
     box.appendChild(el('span', 'spine-name', g.name));
     box.appendChild(el('span', 'sr-only', ' – ' + g.blurb));
-    box.addEventListener('mouseenter', () => showLid(g));
+    // Mouse only: on touch, a tap should open the game, not just show the lid.
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showLid(g); });
     box.addEventListener('focus', () => showLid(g));
     li.appendChild(box);
     stack.appendChild(li);

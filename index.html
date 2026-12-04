@@ -46,15 +46,18 @@
       /* shadow the pile casts on the table */
       filter: drop-shadow(6px 10px 8px rgba(20, 8, 0, 0.45));
     }
-    .stack-item { display: block; }
-    .box {
+    .stack-item {
       --w: 70%;
       --nudge: 0%;
+      display: block;
+      width: var(--w);
+      margin-left: var(--nudge);
+    }
+    .box {
       position: relative;
       display: flex;
       align-items: center;
-      width: var(--w);
-      margin-left: var(--nudge);
+      width: 100%;
       padding: 0 16px;
       overflow: hidden;
       color: var(--ink);
@@ -134,7 +137,9 @@
       border-radius: 2px;
     }
 
-    .box:hover,
+    /* Hover is read from the list item, which stays put, so the box can
+       slide out from under the pointer without losing hover. */
+    .stack-item:hover > .box,
     .box:focus-visible {
       transform: translateX(33%);
       filter: brightness(1.1);
@@ -144,7 +149,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .box { transition: none; }
-      .box:hover,
+      .stack-item:hover > .box,
       .box:focus-visible { transform: none; filter: brightness(1.2); }
     }
 
@@ -250,8 +255,8 @@
       .lid-name { font-size: 0.7rem; }
       .lid-text { text-align: left; }
       .lid-title { font-size: 1.05rem; }
-      .box { --w-mobile: calc(var(--w) * 1.2); width: min(var(--w-mobile), 88%); }
-      .box:hover,
+      .stack-item { width: min(calc(var(--w) * 1.2), 88%); }
+      .stack-item:hover > .box,
       .box:focus-visible { transform: translateX(12%); }
     }
   </style>
@@ -263,7 +268,7 @@
     <div class="shelf">
       <ul class="stack" id="stack" aria-label="Games"></ul>
       <div class="lid-panel" id="lid-panel">
-        <p class="lid-empty">Point at a box to see its lid.<br />Click a box to play.</p>
+        <p class="lid-empty">Pick a box from the stack to play.<br />Its lid shows here.</p>
       </div>
     </div>
   </main>
