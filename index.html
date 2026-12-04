@@ -5,100 +5,268 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tarotic Games Collection</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #1d5c3a;
       color: #fff;
+      /* Warm wooden tabletop: base colour, soft light, grain. */
+      background-color: #7a4a28;
+      background-image:
+        radial-gradient(ellipse 90% 70% at 40% 30%, rgba(255, 214, 160, 0.22), transparent 70%),
+        radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(30, 14, 4, 0.45)),
+        repeating-linear-gradient(177deg, rgba(40, 18, 4, 0.10) 0 2px, transparent 2px 11px),
+        repeating-linear-gradient(182deg, rgba(255, 230, 200, 0.05) 0 1px, transparent 1px 27px),
+        repeating-linear-gradient(179deg, rgba(40, 18, 4, 0.08) 0 6px, transparent 6px 61px);
+      background-attachment: fixed;
     }
     main {
-      max-width: 720px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 40px 16px;
+      padding: 40px 20px 56px;
     }
-    h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 600; }
-    p { margin: 0 0 28px; color: rgba(255, 255, 255, 0.8); }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-    a.game {
-      display: block;
-      padding: 18px 20px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+    .intro { margin: 0 0 32px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 32px;
+      align-items: end;
+    }
+
+    /* ---------- the stack ---------- */
+    .stack {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      /* shadow the pile casts on the table */
+      filter: drop-shadow(6px 10px 8px rgba(20, 8, 0, 0.45));
+    }
+    .stack-item { display: block; }
+    .box {
+      --w: 70%;
+      --nudge: 0%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: var(--w);
+      margin-left: var(--nudge);
+      padding: 0 16px;
+      overflow: hidden;
+      color: var(--ink);
       text-decoration: none;
+      background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.18)),
+        var(--c);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+        0 1px 1px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
-    a.game:hover, a.game:focus-visible { background: rgba(255, 255, 255, 0.24); outline: none; }
-    a.game strong { display: block; font-size: 1.2rem; margin-bottom: 4px; }
-    a.game span { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
+    .spine-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Board-game box: tall spine, lid over a thin strip of the base. */
+    .box--board {
+      height: 60px;
+      border-radius: 3px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .box--board::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22%;
+      background: rgba(0, 0, 0, 0.28);
+      border-top: 1px solid rgba(0, 0, 0, 0.35);
+    }
+    .box--board .spine-name { margin-top: -10px; }
+
+    /* Puzzle book: thin spine with gilt bands near each end. */
+    .box--book {
+      height: 28px;
+      border-radius: 2px 6px 6px 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-left: 28px;
+    }
+    .box--book::before,
+    .box--book::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: rgba(150, 110, 20, 0.75);
+      box-shadow: 5px 0 0 rgba(150, 110, 20, 0.75);
+    }
+    .box--book::before { left: 8px; }
+    .box--book::after { right: 16px; }
+
+    /* Tuck box: small card-deck box with a printed border. */
+    .box--tuck {
+      height: 34px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0 12px;
+    }
+    .box--tuck::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 2px;
+    }
+
+    .box:hover,
+    .box:focus-visible {
+      transform: translateX(33%);
+      filter: brightness(1.1);
+      outline: none;
+    }
+    .box:focus-visible { box-shadow: 0 0 0 3px #ffd77a, 0 1px 1px rgba(0, 0, 0, 0.35); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .box { transition: none; }
+      .box:hover,
+      .box:focus-visible { transform: none; filter: brightness(1.2); }
+    }
+
+    /* ---------- the lid panel ---------- */
+    .lid-panel {
+      position: sticky;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-height: 300px;
+      justify-content: flex-end;
+    }
+    .lid-empty {
+      margin: 0;
+      padding: 18px;
+      border: 2px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+    }
+    .lid {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12)),
+        var(--c);
+      border-radius: 6px;
+      box-shadow: 0 10px 22px rgba(20, 8, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+    .lid--board { width: 100%; aspect-ratio: 4 / 3; }
+    .lid--book {
+      width: 220px;
+      aspect-ratio: 3 / 4;
+      border-radius: 3px 8px 8px 3px;
+      border-left: 12px solid rgba(0, 0, 0, 0.18);
+    }
+    .lid--tuck { width: 190px; aspect-ratio: 5 / 7; padding-top: 22px; }
+    .lid--tuck::before {
+      /* thumb notch on the tuck flap */
+      content: "";
+      position: absolute;
+      top: 0; left: 50%;
+      width: 44px; height: 14px;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 0 0 22px 22px;
+    }
+    .lid-name {
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .lid-art {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lid-art svg,
+    .lid-art img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+    .lid-text { text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+    .lid-title { margin: 0 0 4px; font-size: 1.2rem; }
+    .lid-blurb { margin: 0 0 6px; color: rgba(255, 255, 255, 0.92); }
+    .lid-hint { margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ---------- narrow screens: lid panel above the stack ---------- */
+    @media (max-width: 720px) {
+      main { padding: 28px 14px 40px; }
+      .shelf { grid-template-columns: 1fr; gap: 20px; }
+      .lid-panel {
+        order: -1;
+        position: static;
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .lid-empty { width: 100%; }
+      .lid { flex: none; width: 130px; padding: 8px; }
+      .lid--board { aspect-ratio: 4 / 3; }
+      .lid--book { width: 110px; border-left-width: 8px; }
+      .lid--tuck { width: 100px; padding-top: 16px; }
+      .lid-name { font-size: 0.7rem; }
+      .lid-text { text-align: left; }
+      .lid-title { font-size: 1.05rem; }
+      .box { --w-mobile: calc(var(--w) * 1.2); width: min(var(--w-mobile), 88%); }
+      .box:hover,
+      .box:focus-visible { transform: translateX(12%); }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>Tarotic Games Collection</h1>
-    <p>Pick a game to play. Everything runs in your browser.</p>
-    <ul>
-      <li>
-        <a class="game" href="games/spider/index.html">
-          <strong>Spider Solitaire</strong>
-          <span>1, 2 or 4 suits. Every deal is winnable.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/klondike/index.html">
-          <strong>Klondike Solitaire</strong>
-          <span>Draw 1 or 3. Unlimited redeals and undo.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/golf/index.html">
-          <strong>Golf (solo)</strong>
-          <span>Six-card grid, nine rounds. Matching pairs score zero. Lowest total wins.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/sudoku/index.html">
-          <strong>Sudoku</strong>
-          <span>Easy, medium or hard puzzles with a unique solution.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/yahtzee/index.html">
-          <strong>Yahtzee</strong>
-          <span>Classic solo scoring with the standard rules and joker.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/farkle/index.html">
-          <strong>Farkle</strong>
-          <span>Hot-seat dice for 2 to 4 players. First to 10,000 wins.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/cryptogram/index.html">
-          <strong>Cryptogram</strong>
-          <span>Crack a quote where every letter is disguised. Hints cost points.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/boggle/index.html">
-          <strong>Boggle (solo)</strong>
-          <span>Find as many words as you can in three minutes.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/battleship/index.html">
-          <strong>Battleship</strong>
-          <span>Sink the computer's fleet before it sinks yours. Easy, medium or hard.</span>
-        </a>
-      </li>
-      <li>
-        <a class="game" href="games/minesweeper/index.html">
-          <strong>Minesweeper</strong>
-          <span>Beginner, intermediate or expert boards. Flags, chords and a best time per difficulty.</span>
-        </a>
-      </li>
-    </ul>
+    <p class="intro">Pick a game from the stack. Everything runs in your browser.</p>
+    <div class="shelf">
+      <ul class="stack" id="stack" aria-label="Games"></ul>
+      <div class="lid-panel" id="lid-panel">
+        <p class="lid-empty">Point at a box to see its lid.<br />Click a box to play.</p>
+      </div>
+    </div>
   </main>
+  <script src="home.js"></script>
 </body>
 </html>
