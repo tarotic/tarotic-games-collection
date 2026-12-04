@@ -1,13 +1,13 @@
 // Home screen: draws the stack of game boxes and the lid panel.
 //
 // GAMES is the one list of game boxes. Its order is the stack from top to
-// bottom: tuck boxes on top, puzzle books in the middle, board-game boxes at
+// bottom: decks of cards on top, puzzle books in the middle, board-game boxes at
 // the bottom. To add a game, add one entry here.
 //
 // Each entry:
 //   name   – shown on the spine and the lid
 //   href   – the game's page
-//   shape  – 'tuck', 'book' or 'board'
+//   shape  – 'deck', 'book' or 'board'
 //   color  – spine and lid colour; ink – text colour on it
 //   width  – spine width, as a percentage of the stack
 //   nudge  – how far the box sits out of line, as a percentage of the stack
@@ -251,25 +251,25 @@
   // ---------- the stack, top to bottom ----------
 
   const GAMES = [
-    { name: 'Golf (solo)', href: 'games/golf/index.html', shape: 'tuck', color: '#2f7a3c', ink: '#fff', width: 42, nudge: 6,
+    { name: 'Golf (solo)', href: 'games/golf/index.html', shape: 'deck', color: '#2f7a3c', ink: '#fff', width: 62, nudge: 4,
       blurb: 'Six-card grid, nine rounds. Matching pairs score zero. Lowest total wins.', art: golfArt },
-    { name: 'Spider Solitaire', href: 'games/spider/index.html', shape: 'tuck', color: '#1c2550', ink: '#fff', width: 42, nudge: 2,
+    { name: 'Spider Solitaire', href: 'games/spider/index.html', shape: 'deck', color: '#1c2550', ink: '#fff', width: 63, nudge: 1,
       blurb: '1, 2 or 4 suits. Every deal is winnable.', art: spiderArt },
-    { name: 'Klondike Solitaire', href: 'games/klondike/index.html', shape: 'tuck', color: '#8e1b22', ink: '#fff', width: 44, nudge: 4,
+    { name: 'Klondike Solitaire', href: 'games/klondike/index.html', shape: 'deck', color: '#8e1b22', ink: '#fff', width: 64, nudge: 3,
       blurb: 'Draw 1 or 3. Unlimited redeals and undo.', art: klondikeArt },
-    { name: 'Cryptogram', href: 'games/cryptogram/index.html', shape: 'book', color: '#d9c39a', ink: '#3a2a14', width: 54, nudge: 1,
+    { name: 'Cryptogram', href: 'games/cryptogram/index.html', shape: 'book', color: '#d9c39a', ink: '#3a2a14', width: 65, nudge: 1,
       blurb: 'Crack a quote where every letter is disguised. Hints cost points.', art: cryptogramArt },
-    { name: 'Sudoku', href: 'games/sudoku/index.html', shape: 'book', color: '#efe6cf', ink: '#2b2a26', width: 56, nudge: 3,
+    { name: 'Sudoku', href: 'games/sudoku/index.html', shape: 'book', color: '#efe6cf', ink: '#2b2a26', width: 66, nudge: 3,
       blurb: 'Easy, medium or hard puzzles with a unique solution.', art: sudokuArt },
-    { name: 'Minesweeper', href: 'games/minesweeper/index.html', shape: 'board', color: '#5a6672', ink: '#fff', width: 66, nudge: 2,
+    { name: 'Minesweeper', href: 'games/minesweeper/index.html', shape: 'board', color: '#5a6672', ink: '#fff', width: 67, nudge: 2,
       blurb: 'Beginner, intermediate or expert boards. Flags, chords and a best time per difficulty.', art: minesweeperArt },
-    { name: 'Yahtzee', href: 'games/yahtzee/index.html', shape: 'board', color: '#b3262a', ink: '#fff', width: 70, nudge: 0,
+    { name: 'Yahtzee', href: 'games/yahtzee/index.html', shape: 'board', color: '#b3262a', ink: '#fff', width: 69, nudge: 0,
       blurb: 'Classic solo scoring with the standard rules and joker.', art: yahtzeeArt },
     { name: 'Farkle', href: 'games/farkle/index.html', shape: 'board', color: '#a0703f', ink: '#fff8ec', width: 68, nudge: 3,
       blurb: 'Hot-seat dice for 2 to 4 players. First to 10,000 wins.', art: farkleArt },
-    { name: 'Boggle (solo)', href: 'games/boggle/index.html', shape: 'board', color: '#13807a', ink: '#fff', width: 72, nudge: 1,
+    { name: 'Boggle (solo)', href: 'games/boggle/index.html', shape: 'board', color: '#13807a', ink: '#fff', width: 70, nudge: 1,
       blurb: 'Find as many words as you can in three minutes.', art: boggleArt },
-    { name: 'Battleship', href: 'games/battleship/index.html', shape: 'board', color: '#1f3a5f', ink: '#fff', width: 74, nudge: 0,
+    { name: 'Battleship', href: 'games/battleship/index.html', shape: 'board', color: '#1f3a5f', ink: '#fff', width: 71, nudge: 0,
       blurb: "Sink the computer's fleet before it sinks yours. Easy, medium or hard.", art: battleshipArt },
   ];
 

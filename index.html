@@ -81,9 +81,9 @@
 
     /* Board-game box: tall spine, lid over a thin strip of the base. */
     .box--board {
-      height: 60px;
+      height: 50px;
       border-radius: 3px;
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -96,13 +96,13 @@
       background: rgba(0, 0, 0, 0.28);
       border-top: 1px solid rgba(0, 0, 0, 0.35);
     }
-    .box--board .spine-name { margin-top: -10px; }
+    .box--board .spine-name { margin-top: -8px; }
 
     /* Puzzle book: thin spine with gilt bands near each end. */
     .box--book {
-      height: 28px;
+      height: 46px;
       border-radius: 2px 6px 6px 2px;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -120,21 +120,29 @@
     .box--book::before { left: 8px; }
     .box--book::after { right: 16px; }
 
-    /* Tuck box: small card-deck box with a printed border. */
-    .box--tuck {
-      height: 34px;
-      border-radius: 3px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 0 12px;
+    /* Deck of cards: a pile of card edges seen from the side, with the
+       top card's back showing as a band of colour. */
+    .box--deck {
+      height: 46px;
+      border-radius: 7px;
+      padding: 0 16px;
+      color: var(--c);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background:
+        linear-gradient(to bottom, var(--c) 0 6px, rgba(0, 0, 0, 0.25) 6px 7px, transparent 7px),
+        repeating-linear-gradient(to bottom, #fbf8f0 0 2px, #d6cfbf 2px 3px);
+      box-shadow:
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 1px 1px rgba(0, 0, 0, 0.35);
     }
-    .box--tuck::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 2px;
+    .box--deck .spine-name {
+      margin-top: 6px;
+      padding: 1px 6px;
+      background: rgba(251, 248, 240, 0.85);
+      border-radius: 3px;
     }
 
     /* Hover is read from the list item, which stays put, so the box can
@@ -187,23 +195,24 @@
       border-radius: 6px;
       box-shadow: 0 10px 22px rgba(20, 8, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
-    .lid--board { width: 100%; aspect-ratio: 4 / 3; }
+    .lid { width: 240px; aspect-ratio: 4 / 5; }
     .lid--book {
-      width: 220px;
-      aspect-ratio: 3 / 4;
       border-radius: 3px 8px 8px 3px;
       border-left: 12px solid rgba(0, 0, 0, 0.18);
     }
-    .lid--tuck { width: 190px; aspect-ratio: 5 / 7; padding-top: 22px; }
-    .lid--tuck::before {
-      /* thumb notch on the tuck flap */
-      content: "";
-      position: absolute;
-      top: 0; left: 50%;
-      width: 44px; height: 14px;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 0 0 22px 22px;
+    /* Deck of cards: the top card's back, with a few cards showing beneath. */
+    .lid--deck {
+      border: 8px solid #fbf8f0;
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+        var(--c);
+      box-shadow:
+        3px 3px 0 #ebe6da, 4px 4px 0 #b5ad9c,
+        7px 7px 0 #ebe6da, 8px 8px 0 #b5ad9c,
+        11px 11px 0 #ebe6da, 12px 12px 0 #b5ad9c,
+        0 16px 26px rgba(20, 8, 0, 0.5);
     }
     .lid-name {
       font-weight: 800;
@@ -248,10 +257,9 @@
         justify-content: flex-start;
       }
       .lid-empty { width: 100%; }
-      .lid { flex: none; width: 130px; padding: 8px; }
-      .lid--board { aspect-ratio: 4 / 3; }
-      .lid--book { width: 110px; border-left-width: 8px; }
-      .lid--tuck { width: 100px; padding-top: 16px; }
+      .lid { flex: none; width: 112px; padding: 8px; }
+      .lid--book { border-left-width: 8px; }
+      .lid--deck { border-width: 5px; border-radius: 10px; }
       .lid-name { font-size: 0.7rem; }
       .lid-text { text-align: left; }
       .lid-title { font-size: 1.05rem; }
