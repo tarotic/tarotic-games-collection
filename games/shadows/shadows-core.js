@@ -2,7 +2,7 @@
  * Don't Draw Shadows: a two-player push-your-luck deck-builder (you vs the Ghost).
  * No DOM access, so it runs in the browser and under `node --test`.
  *
- * Rules (from the Game Lab "Pairs" design, 2026-12-06; start deck and curses 2026-12-07):
+ * Rules (from the Game Lab "Pairs" design, 2026-12-06; start deck, curses and target 45 2026-12-07):
  *   - One deck + 2 Jokers. Each player starts with 2, 2, 3, 3, 4, 5, 6, 7. The rest is the shared
  *     supply; 5 cards lie face up in the Curio Cabinet (the market).
  *   - On your turn, draw cards one at a time into your row. A card whose rank is already in your
@@ -15,7 +15,7 @@
  *     discard. A rank they already own is a new way for them to draw a shadow.
  *   - At the start of your turn, a draw pile under 5 cards gets your discard shuffled into it.
  *   - Each round both players take a turn; the first player alternates (you in odd rounds).
- *     After a round in which someone has 30+, the higher score wins.
+ *     After a round in which someone has 45+, the higher score wins.
  *
  * Card:  { id, rank: 1..14 (A=1, J/Q/K=11..13, Joker=14), suit: "S"|"H"|"D"|"C"|"X" }
  * State: { seed, target, players: [Player, Player], cabinet: (Card|null)[], supply: Card[],
@@ -35,7 +35,7 @@
 })(typeof self !== "undefined" ? self : globalThis, function () {
   const SUITS = ["S", "H", "D", "C"];
   const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣", X: "★" };
-  const TARGET = 30;
+  const TARGET = 45;
   const START = [2, 2, 3, 3, 4, 5, 6, 7];
   const CURSE_SURCHARGE = 4;
   const CABINET_SIZE = 5;
@@ -236,7 +236,7 @@
   // ---------- the Ghost (the Game Lab sim's best bot) ----------
   // Draws while the shadow chance is 20% or less; buys lanterns first, then ranks it doesn't own;
   // with the coins left, curses you with the rank you own most (cheapest first, never a lantern);
-  // in the last round, if you already reached 30, it draws until it's ahead.
+  // in the last round, if you already reached the target, it draws until it's ahead.
   const GHOST_RISK = 0.2;
 
   function ghostBuyValue(c, deck) {

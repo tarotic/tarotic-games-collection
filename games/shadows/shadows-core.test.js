@@ -95,18 +95,18 @@ test("the first player alternates each round", () => {
   assert.deepEqual(starts.slice(0, 6), [0, 1, 1, 0, 0, 1]);
 });
 
-test("full games: someone reaches 30, equal turns, every card kept, scores like the sim", () => {
+test("full games: someone reaches the target, equal turns, every card kept, scores like the sim", () => {
   let total = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const end = S.playOut(S.newGame(seed));
     assert.equal(end.phase, "over");
-    assert.ok(Math.max(end.players[0].score, end.players[1].score) >= 30);
+    assert.ok(Math.max(end.players[0].score, end.players[1].score) >= S.TARGET);
     assert.equal(end.log.filter((l) => l.seat === 0).length, end.log.filter((l) => l.seat === 1).length);
     assert.deepEqual(allIds(end), ALL);
     total += end.players[0].score + end.players[1].score;
   }
   const mean = total / 120;
-  assert.ok(mean > 20 && mean < 32, `mean score ${mean}`);
+  assert.ok(mean > 30 && mean < 48, `mean score ${mean}`);
 });
 
 test("is deterministic per seed", () => {
@@ -115,12 +115,12 @@ test("is deterministic per seed", () => {
   assert.deepEqual(a, b);
 });
 
-test("the Ghost chases in the last round when you already reached 30", () => {
+test("the Ghost chases in the last round when you already reached the target", () => {
   const base = midTurn([2, 3, 4, 5, 6, 7], [9]);
-  const ghost = Object.assign({}, base.players[1], { pile: [card(2), card(3), card(6)], score: 20 });
-  const you = Object.assign({}, base.players[0], { score: 31 });
+  const ghost = Object.assign({}, base.players[1], { pile: [card(2), card(3), card(6)], score: 35 });
+  const you = Object.assign({}, base.players[0], { score: 46 });
   const s = Object.assign({}, base, { seat: 1, turnInRound: 1, players: [you, ghost], row: [card(9)] });
-  assert.equal(S.ghostMove(s).type, "draw", "20 + 1 doesn't beat 31");
+  assert.equal(S.ghostMove(s).type, "draw", "35 + 1 doesn't beat 46");
 });
 
 /** You (seat 0) banked with these coins and this Cabinet. */

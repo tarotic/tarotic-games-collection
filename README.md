@@ -105,7 +105,7 @@ games/shadows/index.html
 
 A two-player push-your-luck card game against the Ghost. Draw cards from your own deck into a row, one at a time. If you draw a rank that's already in your row, that's a **shadow**: your candle goes out and the turn scores nothing. **Lanterns** (Aces and Jokers) each banish one shadow. Stop whenever you like to score 1 point per card (J, Q and K score 2), then spend your coins (face value of 2–10s, Aces 1) in the shared **Curio Cabinet** to grow your deck. A rank you don't own is safe to buy; a second copy is a new way to draw a shadow. Once per turn you can also **curse** the Ghost: pay a card's price + 4¢ to send it to the Ghost's discard, where a rank it already owns becomes a new way for it to draw a shadow. The Ghost curses you too.
 
-You both start with 2, 2, 3, 3, 4, 5, 6, 7. Who goes first alternates each round, and after a round in which someone has 30 points, the higher score wins. The candle beside your draw pile shows your exact chance of drawing a shadow next, and each card in your row says how many of its rank still lurk in your pile.
+You both start with 2, 2, 3, 3, 4, 5, 6, 7. Who goes first alternates each round, and after a round in which someone has 45 points, the higher score wins. The candle beside your draw pile shows your exact chance of drawing a shadow next, and each card in your row says how many of its rank still lurk in your pile.
 
 Keys: **D** draw, **S** stop and bank, **E** end turn. **Deal #** replays a shuffle. The Ghost plays the strategy that won the design simulations (it draws while its shadow chance is 20% or less).
 
