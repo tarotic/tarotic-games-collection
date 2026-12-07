@@ -211,3 +211,8 @@ h2 { margin: 0 0 10px; font: 700 13px/1.2 system-ui; text-transform: uppercase; 
   .sb.mid { grid-column: 1 / -1; order: -1; }
   :root { --card-w: 64px; --card-h: 90px; }
 }
+
+/* Curses */
+button.curse { font-size: 11px; padding: 2px 8px; width: 100%; }
+button.curse.hurts:not(:disabled) { border-color: var(--shadow); background: #6b4fbf55; color: #fff; font-weight: 700; }
+.curse-text { color: #d7c4ff; }

@@ -19,9 +19,9 @@ function allIds(s) {
 }
 const ALL = Array.from({ length: 54 }, (_, i) => i);
 
-test("deals both players 2,2,3,3,4,4,5,5 from one deck plus two Jokers", () => {
+test("deals both players 2,2,3,3,4,5,6,7 from one deck plus two Jokers", () => {
   const s = S.newGame(3);
-  for (const p of s.players) assert.deepEqual(p.pile.map((c) => c.rank).sort(), [2, 2, 3, 3, 4, 4, 5, 5]);
+  for (const p of s.players) assert.deepEqual(p.pile.map((c) => c.rank).sort((a, b) => a - b), [2, 2, 3, 3, 4, 5, 6, 7]);
   assert.equal(s.cabinet.length, 5);
   assert.deepEqual(allIds(s), ALL);
   assert.equal(s.seat, S.YOU);
@@ -121,4 +121,45 @@ test("the Ghost chases in the last round when you already reached 30", () => {
   const you = Object.assign({}, base.players[0], { score: 31 });
   const s = Object.assign({}, base, { seat: 1, turnInRound: 1, players: [you, ghost], row: [card(9)] });
   assert.equal(S.ghostMove(s).type, "draw", "20 + 1 doesn't beat 31");
+});
+
+/** You (seat 0) banked with these coins and this Cabinet. */
+function shop(cabinetRanks, coins) {
+  const s = S.newGame(5);
+  return Object.assign({}, s, { phase: "shop", coins, cabinet: cabinetRanks.map((r, i) => card(r, 300 + i)) });
+}
+
+test("a curse costs price + 4 and sends the card to the Ghost's discard", () => {
+  let s = shop([3, 9], 7);
+  assert.equal(S.canCurse(s, 0), true);
+  assert.equal(S.canCurse(s, 1), false); // 9 + 4 = 13
+  const top = s.supply[s.supply.length - 1];
+  s = S.curse(s, 0);
+  assert.equal(s.coins, 0);
+  assert.deepEqual(s.players[S.GHOST].discard.map((c) => c.id), [300]);
+  assert.equal(s.players[S.YOU].discard.length, 0);
+  assert.deepEqual(s.cabinet[0], top);
+});
+
+test("one curse per turn; buying still works; the log records it", () => {
+  let s = shop([2, 2, 3], 20);
+  s = S.curse(s, 0);
+  assert.equal(S.curse(s, 1), null);
+  s = S.buy(s, 2);
+  assert.deepEqual(s.players[S.YOU].discard.map((c) => c.id), [302]);
+  s = S.endTurn(s);
+  assert.deepEqual(s.log[0].cursed.map((c) => c.id), [300]);
+  assert.deepEqual(s.cursed, []);
+});
+
+test("the Ghost curses with leftover coins: the rank you own most, cheapest first, never a lantern", () => {
+  const s = Object.assign(shop([1, 9, 4, 3], 30), { seat: S.GHOST }); // you own 2x 3, 1x 4, no 9
+  assert.deepEqual(S.ghostCurse(s), { type: "curse", slot: 3 });
+  assert.equal(S.ghostCurse(Object.assign(shop([1, 9, 14], 30), { seat: S.GHOST })), null);
+  // Buying comes first: with a new rank affordable, the Ghost buys before it curses.
+  assert.equal(S.ghostMove(Object.assign(shop([9, 3], 30), { seat: S.GHOST })).type, "buy");
+});
+
+test("full games with curses keep every card", () => {
+  for (let seed = 1; seed <= 40; seed++) assert.deepEqual(allIds(S.playOut(S.newGame(seed))), ALL);
 });

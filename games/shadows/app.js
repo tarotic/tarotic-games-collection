@@ -101,7 +101,8 @@
     const banished = last.banished.map((c) => cardHtml(c, { extra: "banished", tag: "banished", tagClass: "t-lit" }));
     const what = last.outcome === "shadow" ? '<span class="bad">drew a shadow</span>' : `+${last.points} points, ${last.coins}¢`;
     const bought = last.bought.length ? " · bought " + last.bought.map(label).join(" ") : "";
-    return `<div class="last"><span class="last-label">Last turn: ${what}${esc(bought)}</span><div class="row-cards">${cards.concat(banished).join("")}</div></div>`;
+    const cursed = last.cursed && last.cursed.length ? ` · <span class="curse-text">cursed ${seat === YOU ? "the Ghost" : "you"} with ${esc(last.cursed.map(label).join(" "))}</span>` : "";
+    return `<div class="last"><span class="last-label">Last turn: ${what}${esc(bought)}${cursed}</span><div class="row-cards">${cards.concat(banished).join("")}</div></div>`;
   }
 
   function rowHtml(seat) {
@@ -136,7 +137,10 @@
     }
     if (s.seat === GHOST) {
       if (s.phase === "shadow") return "<b>The Ghost drew a shadow!</b> Its candle goes out.";
-      if (s.phase === "shop") return `The Ghost banks ${C.rowPoints(s.row)} points and browses the Cabinet…`;
+      if (s.phase === "shop") {
+        const hex = s.cursed.length ? ` <b class="bad">It curses you with ${esc(label(s.cursed[0]))}!</b>` : "";
+        return `The Ghost banks ${C.rowPoints(s.row)} points and browses the Cabinet…${hex}`;
+      }
       return s.row.length ? "The Ghost draws…" : "The Ghost reaches for its pile…";
     }
     const chase = s.turnInRound === 1 && ghost.score >= s.target;
@@ -149,7 +153,8 @@
       const c = s.row[s.row.length - 1];
       return `<b>A shadow!</b> You already had a ${C.rankLabel(c.rank)}. Your candle goes out: no points, no coins. End your turn.`;
     }
-    return `<b>Banked ${C.rowPoints(s.row)} points.</b> Spend your ${s.coins}¢ in the Curio Cabinet, then end your turn.`;
+    const curseHint = s.cursed.length ? " (you've cast your curse this turn)" : ", or curse the Ghost with one card";
+    return `<b>Banked ${C.rowPoints(s.row)} points.</b> Spend your ${s.coins}¢ in the Curio Cabinet${curseHint}, then end your turn.`;
   }
 
   // ---------- render ----------
@@ -215,15 +220,22 @@
 
     // The Cabinet
     const shopping = yourTurn && s.phase === "shop";
-    $("cabinet-hint").textContent = shopping ? `You have ${s.coins}¢. Click a glowing card to buy it.` : "Buy after you bank.";
+    $("cabinet-hint").textContent = shopping ? `You have ${s.coins}¢. Click a glowing card to buy it, or curse the Ghost with one.` : "Buy or curse after you bank.";
     const deck = C.deckOf(s, YOU);
+    const ghostDeck = C.deckOf(s, GHOST);
     $("cabinet").innerHTML = s.cabinet.map((c, slot) => {
       if (!c) return '<div class="slot"><div class="card empty-slot"><span class="sub">empty</span></div></div>';
       const can = shopping && C.canBuy(s, slot);
       const owned = deck.filter((d) => d.rank === c.rank).length;
       const note = C.isLantern(c) ? ["good", "banishes a shadow"] : owned === 0 ? ["good", "new rank: safe"] : ["risk", `you own ${owned}: a new shadow`];
+      const ghostOwns = ghostDeck.filter((d) => d.rank === c.rank).length;
+      const hurts = ghostOwns > 0 && !C.isLantern(c);
+      const curseNote = C.isLantern(c) ? "would light its way" : hurts ? `Ghost owns ${ghostOwns}: haunts it` : "new rank for the Ghost: helps it";
+      const canHex = shopping && C.canCurse(s, slot);
       return `<div class="slot">${cardHtml(c, { extra: can ? "buyable" : shopping ? "dear" : "", attrs: can ? `data-buy="${slot}" role="button" tabindex="0" aria-label="Buy ${label(c)} for ${C.price(c)} coins"` : "" })}` +
-        `<span class="price${can ? " ok" : ""}">${C.price(c)}¢</span><span class="note ${note[0]}">${note[1]}</span></div>`;
+        `<span class="price${can ? " ok" : ""}">${C.price(c)}¢</span><span class="note ${note[0]}">${note[1]}</span>` +
+        `<button type="button" class="curse${hurts ? " hurts" : ""}" data-curse="${slot}" ${canHex ? "" : "disabled"} title="Send ${esc(label(c))} to the Ghost's discard (${curseNote})">Curse · ${C.curseCost(c)}¢</button>` +
+        `<span class="note ${hurts ? "good" : "risk"}">${curseNote}</span></div>`;
     }).join("");
 
     // Log
@@ -232,7 +244,8 @@
           const who = l.seat === YOU ? "You" : "Ghost";
           const what = l.outcome === "shadow" ? `<span class="bad">shadow on ${esc(label(l.row[l.row.length - 1]))}</span>` : `+${l.points} pts, ${l.coins}¢`;
           const bought = l.bought.length ? " · bought " + esc(l.bought.map(label).join(" ")) : "";
-          return `<li><b>R${l.round} ${who}</b>: ${esc(l.row.map(label).join(" "))} → ${what}${bought}</li>`;
+          const cursed = l.cursed && l.cursed.length ? ` · <span class="curse-text">cursed ${l.seat === YOU ? "the Ghost" : "you"} with ${esc(l.cursed.map(label).join(" "))}</span>` : "";
+          return `<li><b>R${l.round} ${who}</b>: ${esc(l.row.map(label).join(" "))} → ${what}${bought}${cursed}</li>`;
         }).join("")
       : '<li class="empty">Nothing yet.</li>';
     shown = nowShown;
@@ -243,6 +256,7 @@
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button, [data-buy]");
     if (!t) return;
+    if (t.dataset.curse !== undefined) return act(C.curse(state, Number(t.dataset.curse)));
     if (t.dataset.buy !== undefined) return act(C.buy(state, Number(t.dataset.buy)));
     switch (t.id) {
       case "draw": return act(C.draw(state));

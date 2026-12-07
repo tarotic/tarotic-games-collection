@@ -111,6 +111,7 @@ A glossary of the terms used across the games in the collection. Implementation 
 - **Shadow**: a drawn card whose rank is already in the row. It ends the turn with no points and no coins, unless a lantern banishes it.
 - **Lantern**: an Ace or Joker. Each lantern in the row banishes one shadow, then is spent.
 - **Banished**: a shadow set aside by a lantern. It scores nothing and goes to the discard with the row.
+- **Curse**: once per turn after banking, paying a Cabinet card's price + 4¢ to put it in the opponent's discard. It hurts only when the opponent already owns that rank.
 - **Bank**: stop drawing and score the row: 1 point per card, J/Q/K 2. Shared with Farkle.
 - **Curio Cabinet**: the shared market of 5 face-up cards, bought with the coins from a banked row.
 - **Lurk**: how many cards of a row card's rank remain in the player's draw pile.
