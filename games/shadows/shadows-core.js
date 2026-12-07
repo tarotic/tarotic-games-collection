@@ -2,8 +2,8 @@
  * Don't Draw Shadows: a two-player push-your-luck deck-builder (you vs the Ghost).
  * No DOM access, so it runs in the browser and under `node --test`.
  *
- * Rules (from the Game Lab "Pairs" design, 2026-12-06):
- *   - One deck + 2 Jokers. Each player starts with 2, 2, 3, 3, 4, 4, 5, 5. The rest is the shared
+ * Rules (from the Game Lab "Pairs" design, 2026-12-06; start deck, curses and target 45 2026-12-07):
+ *   - One deck + 2 Jokers. Each player starts with 2, 2, 3, 3, 4, 5, 6, 7. The rest is the shared
  *     supply; 5 cards lie face up in the Curio Cabinet (the market).
  *   - On your turn, draw cards one at a time into your row. A card whose rank is already in your
  *     row is a SHADOW: your candle goes out, and the turn scores nothing.
@@ -11,14 +11,16 @@
  *     aside (it scores nothing) and that lantern is spent.
  *   - Stop any time: 1 point per card in your row, J/Q/K 2. Coins = face value of 2–10s, A = 1.
  *   - Buy from the Cabinet: 2–10 cost face value, J/Q/K 5, A 6, Joker 8. Bought cards go to your discard.
+ *   - CURSE (once per turn, after banking): pay a Cabinet card's price + 4 to send it to your opponent's
+ *     discard. A rank they already own is a new way for them to draw a shadow.
  *   - At the start of your turn, a draw pile under 5 cards gets your discard shuffled into it.
  *   - Each round both players take a turn; the first player alternates (you in odd rounds).
- *     After a round in which someone has 30+, the higher score wins.
+ *     After a round in which someone has 45+, the higher score wins.
  *
  * Card:  { id, rank: 1..14 (A=1, J/Q/K=11..13, Joker=14), suit: "S"|"H"|"D"|"C"|"X" }
  * State: { seed, target, players: [Player, Player], cabinet: (Card|null)[], supply: Card[],
  *          round, seat, turnInRound, phase: "draw"|"shadow"|"shop"|"over",
- *          row: Card[], banished: Card[], coins, bought: Card[], log: TurnLog[], winner: 0|1|"tie"|null }
+ *          row: Card[], banished: Card[], coins, bought: Card[], cursed: Card[], log: TurnLog[], winner: 0|1|"tie"|null }
  * Player: { name, pile: Card[] (LAST = next to draw), discard: Card[], score, rngState }
  *
  * States are never mutated: every action returns a fresh state, or null if it is illegal.
@@ -33,8 +35,9 @@
 })(typeof self !== "undefined" ? self : globalThis, function () {
   const SUITS = ["S", "H", "D", "C"];
   const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣", X: "★" };
-  const TARGET = 30;
-  const START = [2, 2, 3, 3, 4, 4, 5, 5];
+  const TARGET = 45;
+  const START = [2, 2, 3, 3, 4, 5, 6, 7];
+  const CURSE_SURCHARGE = 4;
   const CABINET_SIZE = 5;
   const RESHUFFLE_BELOW = 5;
   const YOU = 0;
@@ -65,6 +68,7 @@
   const isNumber = (c) => c.rank >= 2 && c.rank <= 10;
   const isRed = (c) => c.suit === "H" || c.suit === "D";
   const price = (c) => (isNumber(c) ? c.rank : isFace(c) ? 5 : c.rank === 1 ? 6 : 8);
+  const curseCost = (c) => price(c) + CURSE_SURCHARGE;
   const cardPoints = (c) => (isFace(c) ? 2 : 1);
   const cardCoins = (c) => (isNumber(c) ? c.rank : c.rank === 1 ? 1 : 0);
   const rankLabel = (r) => (r === 1 ? "A" : r === 11 ? "J" : r === 12 ? "Q" : r === 13 ? "K" : r === 14 ? "Joker" : String(r));
@@ -96,7 +100,7 @@
   }
 
   function freshTurn(state) {
-    return Object.assign({}, state, { phase: "draw", row: [], banished: [], coins: 0, bought: [] });
+    return Object.assign({}, state, { phase: "draw", row: [], banished: [], coins: 0, bought: [], cursed: [] });
   }
 
   /** Begin the current seat's turn: shuffle the discard in if the pile is short. */
@@ -128,7 +132,7 @@
     });
     return startTurn({
       seed, target: TARGET, players, cabinet, supply, round: 1, seat: YOU, turnInRound: 0,
-      phase: "draw", row: [], banished: [], coins: 0, bought: [], log: [], winner: null,
+      phase: "draw", row: [], banished: [], coins: 0, bought: [], cursed: [], log: [], winner: null,
     });
   }
 
@@ -145,6 +149,7 @@
   const canDraw = (s) => s.phase === "draw" && s.players[s.seat].pile.length > 0;
   const canStop = (s) => s.phase === "draw" && s.row.length > 0;
   const canBuy = (s, slot) => s.phase === "shop" && !!s.cabinet[slot] && price(s.cabinet[slot]) <= s.coins;
+  const canCurse = (s, slot) => s.phase === "shop" && s.cursed.length === 0 && !!s.cabinet[slot] && curseCost(s.cabinet[slot]) <= s.coins;
   const canEndTurn = (s) => s.phase === "shadow" || s.phase === "shop";
 
   function bank(state) {
@@ -185,6 +190,22 @@
     });
   }
 
+  /** Send a Cabinet card to the opponent's discard (once per turn). */
+  function curse(state, slot) {
+    if (!canCurse(state, slot)) return null;
+    const c = state.cabinet[slot];
+    const cabinet = state.cabinet.slice();
+    cabinet[slot] = state.supply.length ? state.supply[state.supply.length - 1] : null;
+    const foe = 1 - state.seat;
+    const o = state.players[foe];
+    return Object.assign(setPlayer(state, foe, Object.assign({}, o, { discard: o.discard.concat([c]) })), {
+      cabinet,
+      supply: state.supply.slice(0, -1),
+      coins: state.coins - curseCost(c),
+      cursed: [c],
+    });
+  }
+
   function endTurn(state) {
     if (!canEndTurn(state)) return null;
     const shadow = state.phase === "shadow";
@@ -192,14 +213,14 @@
     const entry = {
       round: state.round, seat: state.seat, row: state.row, banished: state.banished,
       outcome: shadow ? "shadow" : "banked",
-      points: shadow ? 0 : rowPoints(state.row), coins: shadow ? 0 : rowCoins(state.row), bought: state.bought,
+      points: shadow ? 0 : rowPoints(state.row), coins: shadow ? 0 : rowCoins(state.row), bought: state.bought, cursed: state.cursed,
     };
     let s = setPlayer(state, state.seat, Object.assign({}, p, { discard: p.discard.concat(state.row, state.banished) }));
     s = Object.assign(s, { log: state.log.concat([entry]) });
     if (state.turnInRound === 0) return startTurn(Object.assign(s, { seat: 1 - state.seat, turnInRound: 1 }));
     const a = s.players[0].score, b = s.players[1].score;
     if (Math.max(a, b) >= state.target) {
-      return Object.assign(s, { phase: "over", row: [], banished: [], coins: 0, bought: [], winner: a > b ? 0 : b > a ? 1 : "tie" });
+      return Object.assign(s, { phase: "over", row: [], banished: [], coins: 0, bought: [], cursed: [], winner: a > b ? 0 : b > a ? 1 : "tie" });
     }
     const round = state.round + 1;
     return startTurn(Object.assign(s, { round, seat: firstSeat(round), turnInRound: 0 }));
@@ -214,7 +235,8 @@
 
   // ---------- the Ghost (the Game Lab sim's best bot) ----------
   // Draws while the shadow chance is 20% or less; buys lanterns first, then ranks it doesn't own;
-  // in the last round, if you already reached 30, it draws until it's ahead.
+  // with the coins left, curses you with the rank you own most (cheapest first, never a lantern);
+  // in the last round, if you already reached the target, it draws until it's ahead.
   const GHOST_RISK = 0.2;
 
   function ghostBuyValue(c, deck) {
@@ -222,7 +244,21 @@
     return deck.some((d) => d.rank === c.rank) ? 0 : 10 + c.rank / 10;
   }
 
-  /** The Ghost's next move: { type: "draw" | "stop" | "endTurn" } or { type: "buy", slot }. */
+  /** The curse that hurts the opponent most: a rank they own most copies of, cheapest first. Never a lantern. */
+  function ghostCurse(state) {
+    const foeDeck = deckOf(state, 1 - state.seat);
+    let best = null, bestOwned = 0, bestPrice = Infinity;
+    state.cabinet.forEach((c, slot) => {
+      if (!canCurse(state, slot) || isLantern(c)) return;
+      const owned = foeDeck.filter((d) => d.rank === c.rank).length;
+      if (owned > bestOwned || (owned === bestOwned && owned > 0 && price(c) < bestPrice)) {
+        best = { type: "curse", slot }; bestOwned = owned; bestPrice = price(c);
+      }
+    });
+    return best;
+  }
+
+  /** The Ghost's next move: { type: "draw" | "stop" | "endTurn" } or { type: "buy" | "curse", slot }. */
   function ghostMove(state, risk) {
     const r = risk == null ? GHOST_RISK : risk;
     const me = state.players[state.seat];
@@ -244,7 +280,7 @@
         const v = ghostBuyValue(c, deck);
         if (v > bestV) { bestV = v; best = { type: "buy", slot }; }
       });
-      return best;
+      return best.type === "endTurn" ? ghostCurse(state) || best : best;
     }
     return null;
   }
@@ -254,6 +290,7 @@
     if (m.type === "draw") return draw(state);
     if (m.type === "stop") return stop(state);
     if (m.type === "buy") return buy(state, m.slot);
+    if (m.type === "curse") return curse(state, m.slot);
     if (m.type === "endTurn") return endTurn(state);
     return null;
   }
@@ -266,11 +303,11 @@
   }
 
   return {
-    SUIT_SYMBOLS, TARGET, START, YOU, GHOST,
+    SUIT_SYMBOLS, TARGET, START, CURSE_SURCHARGE, YOU, GHOST,
     nextFloat, shuffle, newDeck, newGame,
-    isLantern, isFace, isNumber, isRed, price, cardPoints, cardCoins, rankLabel,
+    isLantern, isFace, isNumber, isRed, price, curseCost, cardPoints, cardCoins, rankLabel,
     rowPoints, rowCoins, lanternsLit, castsShadow, shadowChance, lurking, firstSeat, deckOf,
-    canDraw, canStop, canBuy, canEndTurn, draw, stop, buy, endTurn,
-    ghostMove, applyMove, playOut,
+    canDraw, canStop, canBuy, canCurse, canEndTurn, draw, stop, buy, curse, endTurn,
+    ghostMove, ghostCurse, applyMove, playOut,
   };
 });
