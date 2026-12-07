@@ -16,6 +16,7 @@ A personal collection of games I like to play, built with help from Claude agent
 | Farkle | Playable locally (browser) | [`games/farkle`](games/farkle) |
 | Cryptogram | Playable locally (browser) | [`games/cryptogram`](games/cryptogram) |
 | Minesweeper | Playable locally (browser) | [`games/minesweeper`](games/minesweeper) |
+| Don't Draw Shadows | Playable locally (browser) | [`games/shadows`](games/shadows) |
 
 ## Running Spider Solitaire locally
 
@@ -93,6 +94,20 @@ Difficulty changes only how the computer chooses its shots:
 - **Hard**: after a hit, works out where the remaining ships could be and fires at the most likely cell.
 
 The game ends when one side sinks all five of the other side's ships. The status line names each ship as it sinks. Your choice of difficulty is saved in the browser.
+
+## Running Don't Draw Shadows locally
+
+No build step or server is needed. Open the file in a browser:
+
+```
+games/shadows/index.html
+```
+
+A two-player push-your-luck card game against the Ghost. Draw cards from your own deck into a row, one at a time. If you draw a rank that's already in your row, that's a **shadow**: your candle goes out and the turn scores nothing. **Lanterns** (Aces and Jokers) each banish one shadow. Stop whenever you like to score 1 point per card (J, Q and K score 2), then spend your coins (face value of 2–10s, Aces 1) in the shared **Curio Cabinet** to grow your deck. A rank you don't own is safe to buy; a second copy is a new way to draw a shadow.
+
+You both start with 2, 2, 3, 3, 4, 4, 5, 5. Who goes first alternates each round, and after a round in which someone has 30 points, the higher score wins. The candle beside your draw pile shows your exact chance of drawing a shadow next, and each card in your row says how many of its rank still lurk in your pile.
+
+Keys: **D** draw, **S** stop and bank, **E** end turn. **Deal #** replays a shuffle. The Ghost plays the strategy that won the design simulations (it draws while its shadow chance is 20% or less).
 
 ## Running tests
 

@@ -104,3 +104,16 @@ A glossary of the terms used across the games in the collection. Implementation 
 - **Deal number**: the number that fixes a game's mine layout, so the same game can be replayed. Shown on the board and can be entered to start that deal.
 - **Win**: every safe cell is revealed. Flags do not need to match mines.
 - **Loss**: a mine is revealed. All mines are then shown.
+
+## Don't Draw Shadows
+
+- **Row**: the cards a player has drawn this turn.
+- **Shadow**: a drawn card whose rank is already in the row. It ends the turn with no points and no coins, unless a lantern banishes it.
+- **Lantern**: an Ace or Joker. Each lantern in the row banishes one shadow, then is spent.
+- **Banished**: a shadow set aside by a lantern. It scores nothing and goes to the discard with the row.
+- **Bank**: stop drawing and score the row: 1 point per card, J/Q/K 2. Shared with Farkle.
+- **Curio Cabinet**: the shared market of 5 face-up cards, bought with the coins from a banked row.
+- **Lurk**: how many cards of a row card's rank remain in the player's draw pile.
+- **Shadow chance**: the share of the draw pile that would cast a shadow on the next draw.
+- **The Ghost**: the computer opponent.
+

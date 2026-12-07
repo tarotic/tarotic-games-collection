@@ -248,9 +248,27 @@
     );
   }
 
+  function shadowsArt() {
+    // A candlelit card and its shadow twin rising behind it, with a small ghost.
+    return svg(
+      '<rect width="160" height="160" fill="#1b1430"/>' +
+      '<circle cx="80" cy="150" r="90" fill="#3a2a66" opacity=".55"/>' +
+      card(66, 40, 12, '7', '♠', '#b9a8ff', { w: 48, h: 68, fill: '#2a1f48', stroke: '#e0567a' }) +
+      card(40, 48, -6, '7', '♠', '#221c2e', { w: 48, h: 68, fill: '#f6f1e4', stroke: 'rgba(0,0,0,.4)' }) +
+      '<rect x="116" y="96" width="12" height="34" rx="2" fill="#f3ead2"/>' +
+      '<line x1="122" y1="96" x2="122" y2="91" stroke="#222" stroke-width="1.5"/>' +
+      '<ellipse cx="122" cy="84" rx="4.5" ry="8" fill="#f2c25a"/>' +
+      '<circle cx="122" cy="84" r="14" fill="#f2c25a" opacity=".18"/>' +
+      '<path d="M20 40 q0 -16 14 -16 q14 0 14 16 v18 l-4.6 -4 l-4.6 4 l-4.6 -4 l-4.6 4 l-4.6 -4 l-5 4 z" fill="#e9e2ff" opacity=".9"/>' +
+      '<circle cx="29" cy="37" r="2" fill="#1b1430"/><circle cx="39" cy="37" r="2" fill="#1b1430"/>'
+    );
+  }
+
   // ---------- the stack, top to bottom ----------
 
   const GAMES = [
+    { name: "Don't Draw Shadows", href: 'games/shadows/index.html', shape: 'deck', color: '#2a1f48', ink: '#f3ecff', width: 61, nudge: 2,
+      blurb: 'Push your luck against the Ghost: draw cards, but never the same rank twice. First to 30.', art: shadowsArt },
     { name: 'Golf (solo)', href: 'games/golf/index.html', shape: 'deck', color: '#2f7a3c', ink: '#fff', width: 62, nudge: 4,
       blurb: 'Six-card grid, nine rounds. Matching pairs score zero. Lowest total wins.', art: golfArt },
     { name: 'Spider Solitaire', href: 'games/spider/index.html', shape: 'deck', color: '#1c2550', ink: '#fff', width: 63, nudge: 1,

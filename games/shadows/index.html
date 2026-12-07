@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Draw Shadows</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fog" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="top-bar">
+    <a class="back" href="../../index.html">&larr; All games</a>
+    <h1>Don't Draw Shadows</h1>
+  </header>
+
+  <section class="controls" aria-label="Game controls">
+    <button id="new" type="button">New game</button>
+    <label>Deal # <input id="seed" type="number" min="1" step="1" inputmode="numeric" /></label>
+    <button id="go" type="button">Play deal</button>
+    <label>Ghost speed
+      <select id="speed">
+        <option value="1100">slow</option>
+        <option value="650" selected>normal</option>
+        <option value="150">fast</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="scoreboard" aria-label="Scores">
+    <div class="sb" id="sb-you"><span class="who">You</span><b id="score-you">0</b><div class="bar"><i id="bar-you"></i></div></div>
+    <div class="sb mid"><span id="round">Round 1</span><b id="first"></b><span class="small">First to 30. The round always finishes.</span></div>
+    <div class="sb" id="sb-ghost"><span class="who">The Ghost</span><b id="score-ghost">0</b><div class="bar"><i id="bar-ghost"></i></div></div>
+  </section>
+
+  <p id="message" role="status"></p>
+
+  <section class="zone ghost-zone" id="ghost-zone" aria-label="The Ghost's row">
+    <div class="zhead">
+      <h2><span class="ghost-icon" aria-hidden="true"></span>The Ghost's row</h2>
+      <span class="facts" id="ghost-facts"></span>
+    </div>
+    <div class="row small" id="ghost-row"></div>
+    <div class="deck" id="ghost-deck"></div>
+  </section>
+
+  <main class="table">
+    <section class="zone pile-zone" aria-label="Your draw pile">
+      <h2>Your draw pile</h2>
+      <div class="pile-wrap">
+        <div class="card back" id="pile"><span id="pile-count">8</span><span class="small">cards</span></div>
+        <div class="candle" id="candle" aria-hidden="true">
+          <div class="flame"></div><div class="wick"></div><div class="wax"></div>
+        </div>
+      </div>
+      <p class="chance" id="chance"></p>
+      <ul class="pile-facts" id="pile-facts"></ul>
+    </section>
+
+    <section class="zone row-zone" aria-label="Your row">
+      <div class="zhead"><h2>Your row</h2><span class="facts" id="row-facts"></span></div>
+      <div class="row" id="row"></div>
+      <div class="actions">
+        <button id="draw" class="primary" type="button">Draw <kbd>D</kbd></button>
+        <button id="stop" type="button">Stop &amp; bank <kbd>S</kbd></button>
+        <button id="end" type="button">End turn <kbd>E</kbd></button>
+      </div>
+      <div class="deck" id="your-deck"></div>
+    </section>
+  </main>
+
+  <section class="zone cabinet-zone" aria-label="Curio Cabinet">
+    <div class="zhead"><h2>The Curio Cabinet</h2><span class="facts" id="cabinet-hint"></span></div>
+    <div class="cabinet" id="cabinet"></div>
+  </section>
+
+  <section class="zone log-zone" aria-label="Turn log">
+    <h2>What happened</h2>
+    <ol id="log" reversed></ol>
+  </section>
+
+  <details class="zone rules">
+    <summary>How to play</summary>
+    <ol>
+      <li><b>Draw</b> cards one at a time into your row.</li>
+      <li>If you draw a rank that's <b>already in your row</b>, that's a <b>shadow</b>: your candle goes out and the turn scores nothing.</li>
+      <li><b>Lanterns</b> (Aces and Jokers) each banish one shadow. The shadow card is set aside and scores nothing, and that lantern is spent.</li>
+      <li><b>Stop</b> whenever you like: 1 point per card in your row, J, Q and K score 2. You also get coins: face value of 2–10s, Aces 1.</li>
+      <li>Spend your coins in the <b>Curio Cabinet</b>: 2–10 cost their face value, J/Q/K 5, Aces 6, Jokers 8. New cards go to your discard pile. Unspent coins vanish.</li>
+      <li>You and the Ghost each start with 2, 2, 3, 3, 4, 4, 5, 5. When your draw pile has fewer than 5 cards at the start of your turn, your discard pile is shuffled in.</li>
+      <li>Each round you both take a turn, and who goes first alternates. After a round in which someone has <b>30 points</b>, the higher score wins.</li>
+    </ol>
+    <p class="tip">Tip: a rank you don't own yet is safe to buy. A second copy is a new way to draw a shadow. The candle and the "lurk" tags show you exactly how risky your next draw is.</p>
+  </details>
+
+  <script src="shadows-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
