@@ -1,13 +1,13 @@
 :root {
-  --bg: #1d5c3a;
-  --panel: rgba(255, 255, 255, 0.12);
-  --tile: #fdf8ec;
-  --tile-ink: #1b2a22;
-  --accent: #f2c14e;
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.75);
+  --bg: var(--felt);
+  --panel: var(--control);
+  --tile: var(--card-face);
+  --tile-ink: var(--card-ink);
+  --accent: var(--gold);
+  --text: var(--on-felt);
+  --muted: var(--on-felt-muted);
   --bad: #ffb4a8;
-  --bad-bg: #e5484d;
+  --bad-bg: var(--danger);
   --tile-size: min(72px, calc((100vw - 32px - 3 * 10px) / 4));
 }
 
