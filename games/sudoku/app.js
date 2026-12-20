@@ -94,6 +94,7 @@
       state.selected = null;
       statusEl.classList.add("win");
       statusEl.textContent = "Solved! Nice work.";
+      if (window.TaroticMotion) window.TaroticMotion.celebrate();
     }
   }
 

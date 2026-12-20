@@ -23,3 +23,7 @@ button, select, input, a { touch-action: manipulation; }
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
 }
+
+/* Motion kit helpers (shared/motion.js does the rest) */
+@keyframes tg-pop { from { transform: scale(0.6); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .tg-pop { animation: none !important; } }

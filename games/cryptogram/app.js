@@ -124,6 +124,7 @@
     renderStats();
     const best = loadBest(quoteIndex);
     els.best.textContent = best === undefined ? "–" : String(best);
+    if (game.solved && els.result.hidden && window.TaroticMotion) window.TaroticMotion.celebrate();
     els.result.hidden = !game.solved;
     els.check.disabled = game.solved;
     els.hint.disabled = game.solved;

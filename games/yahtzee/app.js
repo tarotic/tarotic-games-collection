@@ -158,6 +158,7 @@
     let text;
     if (isGameOver()) {
       text = `Game over! Final score: ${Y.totals(state.card).total}.`;
+      if (!roll.dataset.celebrated && window.TaroticMotion) { roll.dataset.celebrated = "1"; window.TaroticMotion.celebrate(); }
       roll.disabled = true;
     } else if (state.rolling) {
       text = "Rolling…";
@@ -245,6 +246,7 @@
   }
 
   function newGame() {
+    delete els.roll.dataset.celebrated;
     if (hasProgress() && !isGameOver() && !window.confirm("Start a new game? Your current game will be lost.")) {
       return;
     }

@@ -63,6 +63,7 @@
       return el;
     }
     el.className = "card" + (Core.isRed(card.suit) ? " red" : "");
+    el.dataset.card = card.suit + card.rank;
     const sym = Core.SUIT_SYMBOLS[card.suit];
     const label = RANK_LABELS[card.rank];
     el.innerHTML =
@@ -88,9 +89,19 @@
 
   // ---- Rendering ----------------------------------------------------------
 
+  // Card positions captured before the next render, so moved cards can slide (see shared/motion.js).
+  let slideFrom = null;
+
   function render() {
     const dealingNow = dealAnimPending;
     dealAnimPending = false;
+    const before = dealingNow || !window.TaroticMotion ? null : slideFrom || window.TaroticMotion.capture(document);
+    slideFrom = null;
+    renderBoard(dealingNow);
+    if (before) window.TaroticMotion.slide(document.getElementById("board"), before);
+  }
+
+  function renderBoard(dealingNow) {
 
     // Stock
     els.stock.innerHTML = "";
@@ -200,6 +211,7 @@
     if (!won && Core.isWon(state)) {
       won = true;
       showMessage("You won in " + moves + " moves in " + formatTime(elapsedMs) + "!");
+      if (window.TaroticMotion) window.TaroticMotion.celebrate();
     } else if (!won) {
       showMessage("");
     }
@@ -296,6 +308,7 @@
     const d = drag;
     drag = null;
     if (!d) return;
+    if (d.started && window.TaroticMotion) slideFrom = window.TaroticMotion.capture(document); // dropped cards slide from where they were let go
     if (d.ghost) d.ghost.remove();
     d.dimmed.forEach((el) => el.classList.remove("ghosted"));
     if (!d.started) return; // a plain click: nothing to do
