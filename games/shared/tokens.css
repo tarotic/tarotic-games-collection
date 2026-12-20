@@ -1,0 +1,130 @@
+/* Tarotic Games design tokens — generated from tokens.json in the Tarotic Games design system.
+   Day is the default. Night follows the system's dark setting, or <html data-theme="night">.
+   <html data-theme="day"> forces Day. */
+:root, [data-theme="day"] {
+  --felt: #1d5c3a;
+  --felt-light: #2f8a56;
+  --felt-deep: #114228;
+  --sea: #0b2540;
+  --sea-deep: #061a2e;
+  --sea-panel: #12324f;
+  --shelf: #7a4a28;
+  --paper: #fbf6e6;
+  --paper-line: #d8cfb3;
+  --ink: #1b1b1b;
+  --ink-muted: #6b675d;
+  --on-felt: #ffffff;
+  --on-felt-muted: #ffffffcc;
+  --control: #ffffff1f;
+  --control-hover: #ffffff3d;
+  --control-line: #ffffff66;
+  --card-face: #ffffff;
+  --card-ink: #222222;
+  --suit-red: #c0182b;
+  --card-back: #2b4d8c;
+  --card-back-stripe: #34589c;
+  --die: #c8232c;
+  --die-edge: #8f141b;
+  --gold: #f2c14e;
+  --on-gold: #2a1b00;
+  --danger: #d64545;
+  --success: #3fa66b;
+  --puzzle-accent: #2f6f6a;
+  --night: #0f0b1a;
+  --night-raised: #1b1430;
+  --shadow-violet: #6b4fbf;
+  --focus: #ffcf5a;
+  --focus-paper: #8a5a00;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-raised: 0 4px 10px rgba(0, 0, 0, 0.5);
+  --shadow-die: 0 6px 0 #8f141b, 0 10px 18px rgba(0, 0, 0, 0.35);
+}
+[data-theme="night"] {
+  --felt: #123d27;
+  --felt-light: #1f5e3b;
+  --felt-deep: #08210f;
+  --sea: #071a2f;
+  --sea-deep: #030e1a;
+  --sea-panel: #0d2640;
+  --shelf: #4a2c17;
+  --paper: #26231d;
+  --paper-line: #4b4537;
+  --ink: #f1ebdd;
+  --ink-muted: #b5ad9c;
+  --on-felt: #f2f0ea;
+  --on-felt-muted: #f2f0eabf;
+  --control: #ffffff17;
+  --control-hover: #ffffff2e;
+  --control-line: #ffffff52;
+  --card-face: #ece7da;
+  --card-ink: #1b1b1b;
+  --suit-red: #b3121e;
+  --card-back: #22406f;
+  --card-back-stripe: #2b4d8c;
+  --die: #b01f27;
+  --die-edge: #6e0f15;
+  --gold: #e9b43f;
+  --on-gold: #2a1b00;
+  --danger: #e5605f;
+  --success: #4cb879;
+  --puzzle-accent: #6fb3ad;
+  --night: #0a0712;
+  --night-raised: #140f24;
+  --shadow-violet: #7b5fd0;
+  --focus: #ffcf5a;
+  --focus-paper: #ffcf5a;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-die: 16px;
+  --radius-pill: 999px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    --felt: #123d27;
+    --felt-light: #1f5e3b;
+    --felt-deep: #08210f;
+    --sea: #071a2f;
+    --sea-deep: #030e1a;
+    --sea-panel: #0d2640;
+    --shelf: #4a2c17;
+    --paper: #26231d;
+    --paper-line: #4b4537;
+    --ink: #f1ebdd;
+    --ink-muted: #b5ad9c;
+    --on-felt: #f2f0ea;
+    --on-felt-muted: #f2f0eabf;
+    --control: #ffffff17;
+    --control-hover: #ffffff2e;
+    --control-line: #ffffff52;
+    --card-face: #ece7da;
+    --card-ink: #1b1b1b;
+    --suit-red: #b3121e;
+    --card-back: #22406f;
+    --card-back-stripe: #2b4d8c;
+    --die: #b01f27;
+    --die-edge: #6e0f15;
+    --gold: #e9b43f;
+    --on-gold: #2a1b00;
+    --danger: #e5605f;
+    --success: #4cb879;
+    --puzzle-accent: #6fb3ad;
+    --night: #0a0712;
+    --night-raised: #140f24;
+    --shadow-violet: #7b5fd0;
+    --focus: #ffcf5a;
+    --focus-paper: #ffcf5a;
+    color-scheme: dark;
+  }
+}
+[data-theme="night"] { color-scheme: dark; }
