@@ -11,8 +11,8 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(ellipse at center, #22784b 0%, #1d5c3a 70%);
-  color: #fff;
+  background: radial-gradient(ellipse at center, var(--felt-light) 0%, var(--felt) 70%);
+  color: var(--on-felt);
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -25,7 +25,7 @@ body {
   padding: 12px 16px 0;
 }
 .top-bar h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.back { color: #fff; opacity: 0.85; text-decoration: none; }
+.back { color: var(--on-felt); opacity: 0.85; text-decoration: none; }
 .back:hover, .back:focus-visible { opacity: 1; text-decoration: underline; }
 
 .controls {
@@ -40,13 +40,13 @@ body {
   font: inherit;
   padding: 5px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  border: 1px solid var(--control-line);
+  background: var(--control);
+  color: var(--on-felt);
 }
 .controls input { width: 110px; }
 .controls select option { color: #000; }
-.controls button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+.controls button:hover:not(:disabled) { background: var(--control-hover); }
 .controls button:disabled { opacity: 0.4; cursor: default; }
 .controls label { display: flex; align-items: center; gap: 6px; }
 .stat { opacity: 0.9; font-variant-numeric: tabular-nums; }
@@ -55,7 +55,7 @@ body {
   min-height: 1.4em;
   margin: 0 16px 6px;
   font-weight: 600;
-  color: #ffe08a;
+  color: var(--gold);
 }
 
 #board {
@@ -105,9 +105,9 @@ body {
   width: var(--card-w);
   height: var(--card-h);
   border-radius: 8px;
-  background: #fff;
-  color: #222;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  background: var(--card-face);
+  color: var(--card-ink);
+  box-shadow: var(--shadow-card);
   padding: 5px 6px;
   font-weight: 700;
   font-size: 0.95rem;
@@ -115,7 +115,7 @@ body {
   cursor: grab;
   overflow: hidden;
 }
-.card.red { color: #c0182b; }
+.card.red { color: var(--suit-red); }
 .card .corner { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
 .card .corner.bottom { position: absolute; right: 6px; bottom: 5px; transform: rotate(180deg); }
 .card .pip {
@@ -128,8 +128,8 @@ body {
   pointer-events: none;
 }
 .card.down {
-  background: repeating-linear-gradient(45deg, #2b4d8c 0 6px, #34589c 6px 12px);
-  border: 3px solid #fff;
+  background: repeating-linear-gradient(45deg, var(--card-back) 0 6px, var(--card-back-stripe) 6px 12px);
+  border: 3px solid var(--card-face);
   cursor: default;
 }
 .card.ghosted { opacity: 0.25; }

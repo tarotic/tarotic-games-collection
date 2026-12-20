@@ -1,18 +1,17 @@
 :root {
-  --sea: #0b2540;
-  --sea-deep: #061a2e;
-  --panel: #12324f;
+  /* --sea and --sea-deep come from shared/tokens.css */
+  --panel: var(--sea-panel);
   --cell: #1d4a72;
   --ship: #8fa3b8;
-  --hit: #d64545;
+  --hit: var(--danger);
   --sunk: #7a1f1f;
   --miss: #cfe3f5;
   --reveal: #c9a227;
-  --ok: #3fa66b;
+  --ok: var(--success);
   --bad: #b33a3a;
-  --text: #eef4fa;
+  --text: var(--on-felt);
   --muted: #9fb6cc;
-  --accent: #f2b544;
+  --accent: var(--gold);
 }
 
 * { box-sizing: border-box; }
@@ -78,7 +77,7 @@ body {
 
 .btn.primary {
   background: var(--accent);
-  color: #1b1405;
+  color: var(--on-gold);
   font-weight: 600;
 }
 
@@ -90,7 +89,7 @@ body {
 .btn.diff.selected {
   background: var(--accent);
   border-color: var(--accent);
-  color: #1b1405;
+  color: var(--on-gold);
 }
 
 .btn:focus-visible,
