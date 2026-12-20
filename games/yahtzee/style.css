@@ -153,3 +153,9 @@ tr.done td.score { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .die, .die.rolling { animation: none; transition: none; }
 }
+
+/* ---------- touch-up: five dice in one row on a phone ---------- */
+@media (max-width: 520px) {
+  .dice { gap: 8px; flex-wrap: nowrap; min-height: 0; }
+  .die { width: min(62px, calc((100vw - 64px) / 5)); height: min(62px, calc((100vw - 64px) / 5)); padding: 6px; border-radius: 12px; }
+}

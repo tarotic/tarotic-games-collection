@@ -99,3 +99,22 @@ button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
 @media (max-width: 480px) {
   .cell { width: 22px; height: 22px; font-size: 0.8rem; }
 }
+
+/* ---------- touch-up: centred, tidier on phones ---------- */
+.top-bar { align-items: center; }
+.top-bar, .controls, #message { padding-left: max(20px, calc((100% - 760px) / 2)); padding-right: max(20px, calc((100% - 760px) / 2)); }
+@media (max-width: 600px) {
+  .top-bar { gap: 8px; padding: 6px 10px; }
+  .top-bar h1 { font-size: 1.2rem; }
+  .controls { gap: 6px 8px; padding: 8px 10px; font-size: 0.9rem; }
+  .controls input { width: 6.5em; }
+  #message { padding: 0 10px; }
+}
+.board { --cell: 28px; }
+.board .cell { width: var(--cell); height: var(--cell); }
+@media (max-width: 600px) {
+  #board-wrap { padding: 10px 4px 40px; }
+  /* cells grow to fill the phone's width, but never below 20px (Expert scrolls sideways) */
+  .board { --cell: clamp(20px, calc((100vw - 28px) / var(--cols, 9) - 2px), 36px); padding: 6px; }
+  .board .cell { font-size: calc(var(--cell) * 0.5); }
+}
