@@ -10,26 +10,30 @@
   <div class="fog" aria-hidden="true"><i></i><i></i></div>
 
   <header class="top-bar">
-    <a class="back" href="../../index.html">&larr; All games</a>
+    <a class="back" href="../../index.html">&larr; <span>All games</span></a>
     <h1>Don't Draw Shadows</h1>
+    <div class="top-actions">
+      <button id="new" type="button">New game</button>
+      <details class="settings">
+        <summary aria-label="Deal and Ghost speed settings" title="Deal and Ghost speed">&#9881;</summary>
+        <div class="settings-panel">
+          <label>Deal # <input id="seed" type="number" min="1" step="1" inputmode="numeric" /></label>
+          <button id="go" type="button">Play deal</button>
+          <label>Ghost speed
+            <select id="speed">
+              <option value="1100">slow</option>
+              <option value="650" selected>normal</option>
+              <option value="150">fast</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
   </header>
-
-  <section class="controls" aria-label="Game controls">
-    <button id="new" type="button">New game</button>
-    <label>Deal # <input id="seed" type="number" min="1" step="1" inputmode="numeric" /></label>
-    <button id="go" type="button">Play deal</button>
-    <label>Ghost speed
-      <select id="speed">
-        <option value="1100">slow</option>
-        <option value="650" selected>normal</option>
-        <option value="150">fast</option>
-      </select>
-    </label>
-  </section>
 
   <section class="scoreboard" aria-label="Scores">
     <div class="sb" id="sb-you"><span class="who">You</span><b id="score-you">0</b><div class="bar"><i id="bar-you"></i></div></div>
-    <div class="sb mid"><span id="round">Round 1</span><b id="first"></b><span class="small">First to 45. The round always finishes.</span></div>
+    <div class="sb mid"><span id="round">Round 1</span><b id="first"></b><span class="small">First to 45</span></div>
     <div class="sb" id="sb-ghost"><span class="who">The Ghost</span><b id="score-ghost">0</b><div class="bar"><i id="bar-ghost"></i></div></div>
   </section>
 
@@ -60,7 +64,7 @@
     <section class="zone row-zone" aria-label="Your row">
       <div class="zhead"><h2>Your row</h2><span class="facts" id="row-facts"></span></div>
       <div class="row" id="row"></div>
-      <div class="actions">
+      <div class="actions" id="actions">
         <button id="draw" class="primary" type="button">Draw <kbd>D</kbd></button>
         <button id="stop" type="button">Stop &amp; bank <kbd>S</kbd></button>
         <button id="end" type="button">End turn <kbd>E</kbd></button>
@@ -74,10 +78,10 @@
     <div class="cabinet" id="cabinet"></div>
   </section>
 
-  <section class="zone log-zone" aria-label="Turn log">
-    <h2>What happened</h2>
+  <details class="zone log-zone" open>
+    <summary><h2>What happened</h2></summary>
     <ol id="log" reversed></ol>
-  </section>
+  </details>
 
   <details class="zone rules">
     <summary>How to play</summary>

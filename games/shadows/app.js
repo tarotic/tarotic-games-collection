@@ -60,7 +60,7 @@
     const rank = c.rank === 14 ? "★" : C.rankLabel(c.rank);
     const corner = c.rank === 14 ? "Jkr" : C.rankLabel(c.rank) + "<br>" + C.SUIT_SYMBOLS[c.suit];
     const sub = C.isLantern(c) ? (c.rank === 1 ? "lantern · 1¢" : "lantern") : C.isFace(c) ? "2 pts" : c.rank + "¢";
-    const tag = o.tag ? `<span class="tag ${o.tagClass || ""}">${o.tag}</span>` : "";
+    const tag = (o.tag ? `<span class="tag ${o.tagClass || ""}">${o.tag}</span>` : "") + (o.pip || "");
     return `<div class="card ${kind}${red} ${o.extra || ""}" ${o.attrs || ""}>` +
       `<span class="corner">${corner}</span><span class="big">${rank}</span><span class="sub">${sub}</span>${tag}</div>`;
   }
@@ -220,22 +220,28 @@
 
     // The Cabinet
     const shopping = yourTurn && s.phase === "shop";
-    $("cabinet-hint").textContent = shopping ? `You have ${s.coins}¢. Click a glowing card to buy it, or curse the Ghost with one.` : "Buy or curse after you bank.";
+    $("cabinet-hint").textContent = shopping ? `You have ${s.coins}¢. Buy what you like, or curse the Ghost with one card.` : "Buy or curse after you bank.";
     const deck = C.deckOf(s, YOU);
     const ghostDeck = C.deckOf(s, GHOST);
     $("cabinet").innerHTML = s.cabinet.map((c, slot) => {
       if (!c) return '<div class="slot"><div class="card empty-slot"><span class="sub">empty</span></div></div>';
       const can = shopping && C.canBuy(s, slot);
       const owned = deck.filter((d) => d.rank === c.rank).length;
-      const note = C.isLantern(c) ? ["good", "banishes a shadow"] : owned === 0 ? ["good", "new rank: safe"] : ["risk", `you own ${owned}: a new shadow`];
+      const note = C.isLantern(c) ? ["good", "lantern: banishes a shadow", "lantern"]
+        : owned === 0 ? ["good", "a rank you don't own: safe to add", "new rank · safe"]
+        : ["risk", `you own ${owned}: another way to draw a shadow`, `you own ${owned} · risky`];
       const ghostOwns = ghostDeck.filter((d) => d.rank === c.rank).length;
       const hurts = ghostOwns > 0 && !C.isLantern(c);
-      const curseNote = C.isLantern(c) ? "would light its way" : hurts ? `Ghost owns ${ghostOwns}: haunts it` : "new rank for the Ghost: helps it";
+      const curseNote = C.isLantern(c) ? "lights its way" : hurts ? `haunts it (owns ${ghostOwns})` : "helps it";
+      const curseTitle = C.isLantern(c) ? "a lantern would light the Ghost's way" : hurts ? `the Ghost owns ${ghostOwns}: a new way for it to draw a shadow` : "a new rank for the Ghost: it only helps";
       const canHex = shopping && C.canCurse(s, slot);
-      return `<div class="slot">${cardHtml(c, { extra: can ? "buyable" : shopping ? "dear" : "", attrs: can ? `data-buy="${slot}" role="button" tabindex="0" aria-label="Buy ${label(c)} for ${C.price(c)} coins"` : "" })}` +
-        `<span class="price${can ? " ok" : ""}">${C.price(c)}¢</span><span class="note ${note[0]}">${note[1]}</span>` +
-        `<button type="button" class="curse${hurts ? " hurts" : ""}" data-curse="${slot}" ${canHex ? "" : "disabled"} title="Send ${esc(label(c))} to the Ghost's discard (${curseNote})">Curse · ${C.curseCost(c)}¢</button>` +
-        `<span class="note ${hurts ? "good" : "risk"}">${curseNote}</span></div>`;
+      const pip = C.isLantern(c) ? "" : `<span class="pip ${note[0]}" aria-hidden="true">${owned === 0 ? "✓" : owned}</span>`;
+      return `<div class="slot${can ? " can" : ""}">` +
+        cardHtml(c, { extra: (can ? "buyable" : shopping ? "dear" : ""), attrs: can ? `data-buy="${slot}" title="Buy ${esc(label(c))}"` : "", pip }) +
+        `<button type="button" class="buy${can ? " ok" : ""}" data-buy="${slot}" ${can ? "" : "disabled"} aria-label="Buy ${esc(label(c))} for ${C.price(c)} coins">Buy · ${C.price(c)}¢</button>` +
+        `<span class="note ${note[0]}" title="${note[1]}">${note[2]}</span>` +
+        `<button type="button" class="curse${hurts ? " hurts" : ""}" data-curse="${slot}" ${canHex ? "" : "disabled"} title="Send ${esc(label(c))} to the Ghost's discard: ${curseTitle}">Curse · ${C.curseCost(c)}¢</button>` +
+        `<span class="note ${hurts ? "good" : "risk"}" title="${curseTitle}">${curseNote}</span></div>`;
     }).join("");
 
     // Log
