@@ -33,6 +33,7 @@
     const before = state;
     state = next;
     if (state.phase === "shadow" && before.phase === "draw") flash = "shadow-flash";
+    if (state.phase === "over" && before.phase !== "over" && state.winner === YOU && window.TaroticMotion) window.TaroticMotion.celebrate();
     else if (state.banished.length > before.banished.length) flash = "banish-flash";
     render();
     if (who !== "ghost") scheduleGhost();
@@ -168,8 +169,13 @@
     document.body.className = (s.seat === GHOST && s.phase !== "over" ? "ghost-turn " : "") + flash;
     flash = "";
 
-    $("score-you").textContent = you.score;
-    $("score-ghost").textContent = ghost.score;
+    if (window.TaroticMotion) {
+      window.TaroticMotion.countTo($("score-you"), you.score);
+      window.TaroticMotion.countTo($("score-ghost"), ghost.score);
+    } else {
+      $("score-you").textContent = you.score;
+      $("score-ghost").textContent = ghost.score;
+    }
     $("bar-you").style.width = Math.min(100, (you.score / s.target) * 100) + "%";
     $("bar-ghost").style.width = Math.min(100, (ghost.score / s.target) * 100) + "%";
     $("sb-you").classList.toggle("active", yourTurn);

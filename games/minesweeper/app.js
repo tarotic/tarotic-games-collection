@@ -20,6 +20,7 @@
   let startedAt = null;
   let finalSeconds = 0;
   let timerId = null;
+  let lastPick = null; // the cell clicked last, where the reveal ripple starts
 
   function randomDeal() {
     return Math.floor(Math.random() * 1000000);
@@ -93,12 +94,23 @@
   function paintCell(button, i) {
     const revealed = state.revealed[i];
     const over = state.phase === "won" || state.phase === "lost";
+    const wasOpen = button.classList.contains("open");
     button.className = "cell";
     button.textContent = "";
     button.disabled = false;
 
     if (revealed) {
       button.classList.add("open");
+      if (!wasOpen && lastPick !== null && !(window.TaroticMotion && window.TaroticMotion.reduced())) {
+        // Newly opened cells pop in as a ripple spreading from the cell you clicked.
+        const dr = Math.floor(i / state.cols) - Math.floor(lastPick / state.cols);
+        const dc = (i % state.cols) - (lastPick % state.cols);
+        button.classList.add("tg-pop");
+        button.style.animation = "tg-pop 0.25s ease-out backwards";
+        button.style.animationDelay = Math.round(Math.hypot(dr, dc) * 28) + "ms";
+      } else {
+        button.style.animation = "";
+      }
       if (state.mines && state.mines[i]) {
         button.classList.add("mine");
         if (state.exploded === i) button.classList.add("exploded");
@@ -167,6 +179,7 @@
     if (wasReady && state.phase !== "ready") startTimer();
     if (state.phase === "won") {
       stopTimer();
+      if (window.TaroticMotion) window.TaroticMotion.celebrate();
       recordBest(state.difficulty, finalSeconds);
     } else if (state.phase === "lost") {
       stopTimer();
@@ -183,6 +196,7 @@
   el.board.addEventListener("click", function (event) {
     const i = indexFrom(event.target);
     if (i === null) return;
+    lastPick = i;
     if (state.revealed[i]) {
       apply(Core.chord(state, i));
     } else {

@@ -100,6 +100,7 @@
     moveCount++;
     render();
     if (Spider.isWon(current)) {
+      if (!statusEl.classList.contains("win") && window.TaroticMotion) window.TaroticMotion.celebrate();
       setStatus(`You won in ${moveCount} moves! Start a new game to play again.`, true);
     } else if (Spider.legalMoves(current).length === 0) {
       setStatus("No moves left. Undo to try another line, or start a new game.");
