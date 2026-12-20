@@ -1,9 +1,9 @@
 :root {
-  --paper: #fbf7ee;
-  --ink: #2b2a26;
-  --muted: #7a766b;
-  --line: #d8d1bf;
-  --accent: #2f6f6a;
+  /* --paper and --ink come from shared/tokens.css */
+  --muted: var(--ink-muted);
+  --line: var(--paper-line);
+  --accent: var(--puzzle-accent);
+  --surface: #ffffff;
   --accent-soft: #dbece9;
   --wrong: #b3261e;
   --wrong-soft: #f7dcda;
@@ -57,14 +57,14 @@ body {
   padding: 8px 14px;
   border-radius: 6px;
   border: 1px solid var(--accent);
-  background: #fff;
+  background: var(--surface);
   color: var(--accent);
   cursor: pointer;
 }
 
 .btn.primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--paper);
 }
 
 .btn.ghost {
@@ -86,7 +86,7 @@ body {
 }
 
 .stats div {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 10px;
@@ -104,7 +104,7 @@ body {
 }
 
 .puzzle {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 20px;
@@ -183,7 +183,7 @@ body {
   padding: 6px 0;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
 }
 
@@ -239,4 +239,22 @@ body {
   .stats strong { font-size: 1rem; }
   .puzzle { padding: 10px 8px; font-size: 1rem; line-height: 2.2; }
   .cell { width: 1.35em; margin: 0; }
+}
+
+/* Night theme (see shared/tokens.css) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    --surface: #2f2b24;
+    --accent-soft: #23413e;
+    --wrong: #ff8a80;
+    --wrong-soft: #4a2323;
+    --revealed: #c4b5f5;
+  }
+}
+[data-theme="night"] {
+  --surface: #2f2b24;
+  --accent-soft: #23413e;
+  --wrong: #ff8a80;
+  --wrong-soft: #4a2323;
+  --revealed: #c4b5f5;
 }

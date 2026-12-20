@@ -1,16 +1,11 @@
 :root {
-  --felt: #1d6b3f;
-  --felt-dark: #114228;
-  --felt-light: #2f8a56;
-  --ink: #1b1b1b;
-  --paper: #fbf6e6;
-  --paper-line: #d8cfb3;
-  --die: #c8232c;
-  --die-dark: #8f141b;
-  --pip: #ffffff;
-  --hold: #ffc83d;
-  --chrome: #ffffff;
-  --muted: rgba(255, 255, 255, 0.8);
+  /* --felt, --felt-light, --ink, --paper, --paper-line and --die come from shared/tokens.css */
+  --felt-dark: var(--felt-deep);
+  --die-dark: var(--die-edge);
+  --pip: var(--on-felt);
+  --hold: var(--gold);
+  --chrome: var(--on-felt);
+  --muted: var(--on-felt-muted);
 }
 
 body.light {
@@ -128,10 +123,10 @@ body {
 
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--paper-line); text-align: left; }
-th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5a5440; }
+th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
 td.score { text-align: right; width: 110px; font-variant-numeric: tabular-nums; }
 
-tr.section-total td { font-weight: 600; background: rgba(0, 0, 0, 0.04); }
+tr.section-total td { font-weight: 600; background: color-mix(in srgb, var(--ink) 5%, transparent); }
 tr.grand-total td { font-size: 1.15rem; font-weight: 700; border-bottom: none; }
 
 button.option {
@@ -139,9 +134,9 @@ button.option {
   width: 100%;
   padding: 6px 8px;
   border-radius: 8px;
-  border: 2px dashed #9b9272;
-  background: #fff;
-  color: #6b6446;
+  border: 2px dashed var(--ink-muted);
+  background: var(--card-face);
+  color: var(--card-ink);
   cursor: pointer;
   text-align: right;
 }

@@ -1,23 +1,21 @@
 :root {
-  --bg-light: #2f8a56;
-  --bg: #1d6b3f;
-  --bg-dark: #114228;
-  --die: #c8232c;
-  --die-dark: #8f141b;
-  --pip: #ffffff;
-  --hold: #ffc83d;
-  --chrome: #ffffff;
-  --muted: rgba(255, 255, 255, 0.8);
+  --bg-light: var(--felt-light);
+  --bg: var(--felt);
+  --bg-dark: var(--felt-deep);
+  --die-dark: var(--die-edge);
+  --pip: var(--on-felt);
+  --hold: var(--gold);
+  --chrome: var(--on-felt);
+  --muted: var(--on-felt-muted);
 }
 
 /* Color presets: each changes the background and the dice. */
 body.scheme-felt {
-  --bg-light: #2f8a56;
-  --bg: #1d6b3f;
-  --bg-dark: #114228;
-  --die: #c8232c;
-  --die-dark: #8f141b;
-  --pip: #ffffff;
+  --bg-light: var(--felt-light);
+  --bg: var(--felt);
+  --bg-dark: var(--felt-deep);
+  --die-dark: var(--die-edge);
+  --pip: var(--on-felt);
 }
 body.scheme-night-owl {
   --bg-light: #1d4a72;

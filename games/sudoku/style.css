@@ -1,7 +1,7 @@
 :root {
-  --bg: #f5f3ef;
-  --ink: #2b2b2b;
-  --muted: #6b6b6b;
+  /* --ink comes from shared/tokens.css */
+  --bg: var(--paper);
+  --muted: var(--ink-muted);
   --line: #9a9a9a;
   --thick: #2b2b2b;
   --cell: #ffffff;
@@ -62,7 +62,7 @@ button {
   padding: 8px 14px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--cell);
   color: var(--ink);
   cursor: pointer;
 }
@@ -161,7 +161,7 @@ select:focus-visible {
 }
 
 .status.win {
-  color: #2e7d32;
+  color: var(--success);
   font-weight: 600;
 }
 
@@ -173,3 +173,31 @@ select:focus-visible {
   font-size: 0.95rem;
 }
 .back-link:hover { opacity: 1; }
+
+/* Night theme (see shared/tokens.css) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    --line: #6b665a;
+    --thick: #d8d0bd;
+    --cell: #2f2b24;
+    --given: #f1ebdd;
+    --player: #8cc4ff;
+    --selected: #27486b;
+    --related: #2a3340;
+    --same: #5a4a1f;
+    --wrong: #ff8a80;
+    --accent: #8cc4ff;
+  }
+}
+[data-theme="night"] {
+  --line: #6b665a;
+  --thick: #d8d0bd;
+  --cell: #2f2b24;
+  --given: #f1ebdd;
+  --player: #8cc4ff;
+  --selected: #27486b;
+  --related: #2a3340;
+  --same: #5a4a1f;
+  --wrong: #ff8a80;
+  --accent: #8cc4ff;
+}
