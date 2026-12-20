@@ -228,3 +228,15 @@ body {
     font-size: 1.1rem;
   }
 }
+
+/* ---------- touch-up: long words fit a phone, stats in one row ---------- */
+@media (max-width: 520px) {
+  .page { padding: 12px 10px 40px; }
+  .top h1 { font-size: 1.5rem; }
+  .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
+  .stats div { padding: 5px 2px; }
+  .stats .label { font-size: 0.65rem; }
+  .stats strong { font-size: 1rem; }
+  .puzzle { padding: 10px 8px; font-size: 1rem; line-height: 2.2; }
+  .cell { width: 1.35em; margin: 0; }
+}

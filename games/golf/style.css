@@ -133,3 +133,14 @@ button:disabled { opacity: 0.45; cursor: default; }
   .card, .card-slot { width: 60px; height: 84px; font-size: 1.05rem; }
   .grid { grid-template-columns: repeat(3, 60px); gap: 14px 16px; }
 }
+
+/* ---------- touch-up: centred, tidier on phones ---------- */
+.top-bar { align-items: center; }
+.top-bar, .controls, #message { padding-left: max(20px, calc((100% - 760px) / 2)); padding-right: max(20px, calc((100% - 760px) / 2)); }
+@media (max-width: 600px) {
+  .top-bar { gap: 8px; padding: 6px 10px; }
+  .top-bar h1 { font-size: 1.2rem; }
+  .controls { gap: 6px 8px; padding: 8px 10px; font-size: 0.9rem; }
+  .controls input { width: 6.5em; }
+  #message { padding: 0 10px; }
+}

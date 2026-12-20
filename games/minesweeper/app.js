@@ -77,7 +77,8 @@
 
   function buildBoard() {
     el.board.innerHTML = "";
-    el.board.style.gridTemplateColumns = "repeat(" + state.cols + ", 28px)";
+    el.board.style.setProperty("--cols", state.cols);
+    el.board.style.gridTemplateColumns = "repeat(" + state.cols + ", var(--cell))";
     cellEls = [];
     for (let i = 0; i < state.rows * state.cols; i++) {
       const button = document.createElement("button");

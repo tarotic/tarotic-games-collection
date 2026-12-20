@@ -1,0 +1,23 @@
+/* Shared touch-ups for every game in the collection.
+   Loaded before each game's own style.css, so a game's look always wins.
+   It covers only what every game should do the same way: the link home,
+   keyboard focus, tap behaviour and phone width. */
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+button, select, input, a { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #ffcf5a; outline-offset: 2px; }
+
+/* The link back to the home screen: "← All games", or just the arrow on phones. */
+.tg-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+  color: inherit; text-decoration: none; white-space: nowrap;
+}
+.tg-back:hover { text-decoration: underline; }
+.tg-back .tg-arrow { font-size: 1.15em; line-height: 1; }
+@media (max-width: 600px) {
+  .tg-back { min-width: 40px; min-height: 40px; justify-content: center; font-size: 1.3rem; }
+  .tg-back .tg-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}

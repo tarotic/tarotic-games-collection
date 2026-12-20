@@ -144,3 +144,25 @@ body {
 
 #drag-layer { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 50; }
 #drag-layer .card { cursor: grabbing; }
+
+/* ---------- touch-up: centred table, and all seven columns fit a phone ---------- */
+.top-bar, .controls, #message { max-width: 720px; margin-left: auto; margin-right: auto; }
+#message { padding: 0 16px; margin-bottom: 6px; }
+#board { margin: 0 auto; min-width: 0; }
+@media (max-width: 720px) {
+  :root { --card-w: calc((100vw - 20px - 6 * 5px) / 7); --card-h: calc(var(--card-w) * 1.4); }
+  .top-bar { align-items: center; gap: 8px; padding: 6px 10px 0; }
+  .top-bar h1 { font-size: 1.2rem; }
+  .controls { gap: 6px 8px; padding: 6px 10px; font-size: 0.85rem; }
+  .controls input { width: 6.5em; }
+  #message { padding: 0 10px; }
+  #board { padding: 6px 10px 40px; width: auto; }
+  .top-row, .tableau { gap: 5px; }
+  .tableau { margin-top: 12px; }
+  .card { padding: 3px; font-size: 0.72rem; border-radius: 5px; }
+  .card .pip { font-size: 1.3rem; padding-top: 0.6em; }
+  .card .corner.bottom { display: none; }
+  .card.down { border-width: 2px; }
+  .slot, .col { border-radius: 5px; }
+  .slot { font-size: 1.2rem; }
+}

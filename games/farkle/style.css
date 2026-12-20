@@ -205,3 +205,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .die, .die.rolling { animation: none; transition: none; }
 }
+
+/* ---------- touch-up: six dice in one row on a phone ---------- */
+@media (max-width: 520px) {
+  .dice { gap: 8px; flex-wrap: nowrap; min-height: 0; }
+  .die { width: min(62px, calc((100vw - 72px) / 6)); height: min(62px, calc((100vw - 72px) / 6)); padding: 6px; border-radius: 12px; }
+}
